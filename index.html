@@ -2,11 +2,6 @@
 <html lang="en">
 
 <head>
-  <div id="auth-controls">
-  <span id="user-email" style="margin-right: 10px; font-size: 0.9rem;"></span>
-  <a href="login.html" id="nav-login-btn" style="padding: 8px 14px; background: #ff7043; color: #fff; text-decoration: none; border-radius: 5px;">Log In</a>
-  <button id="nav-logout-btn" style="display: none; padding: 8px 14px; background: #333; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Log Out</button>
-  </div>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +22,7 @@
     content="FitTrack - Fitness & Karate">
   <meta property="og:description"
     content="Track workouts, nutrition, hydration and karate practice with FitTrack.">
-  <meta property="og:url"
+  <meta property="og:url
     content="https://codeofgame420-cpu.github.io/laughing-spoon/">
 
   <meta name="twitter:card" content="summary">
@@ -58,7 +53,16 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
         <div><p class="eyebrow" id="todayLabel">YOUR FITNESS SPACE</p><h1 id="pageTitle">Dashboard</h1></div>
-        <div class="top-actions"><span class="date-chip" id="dateChip"></span><button class="avatar" id="avatarBtn">FT</button></div>
+        <div class="top-actions">
+  <span class="date-chip" id="dateChip"></span>
+  <button class="avatar" id="avatarBtn">FT</button>
+
+  <div id="auth-controls">
+    <span id="user-email"></span>
+    <a href="login.html" id="nav-login-btn">Log In</a>
+    <button id="nav-logout-btn" style="display:none;">Log Out</button>
+  </div>
+</div>
       </header>
 
       <section class="page active" id="page-dashboard">
@@ -209,6 +213,7 @@
           <article class="panel bmi-result"><p class="eyebrow">YOUR RESULT</p><div class="bmi-number" id="bmiValue">—</div><h3 id="bmiHeading">Ready when you are</h3><p id="bmiText">Enter your measurements to see the calculation.</p></article>
         </div>
       </section>
+    
 
       <section class="page" id="page-plans">
         <div class="page-intro"><p class="eyebrow">CHOOSE YOUR JOURNEY</p><h2>Animated training plans</h2><p>Select a duration. Your day-by-day plan animates as you move through it.</p></div>
@@ -242,14 +247,19 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
   <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
-    authDomain: "://firebaseapp.com",
-    projectId: "fittrack-3d4b3",
-    storageBucket: "fittrack-3d4b3.firebasestorage.app",
+    authDomain: "fittrack-3d4b.firebaseapp.com",
+    projectId: "fittrack-3d4b",
+    storageBucket: "fittrack-3d4b.firebasestorage.app",
     messagingSenderId: "131172220660",
     appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
   };
@@ -269,14 +279,20 @@
     } else {
       userEmail.textContent = "";
       loginBtn.style.display = "inline-block";
+      logoutBtn.style.display = "inline-block";
       logoutBtn.style.display = "none";
     }
   });
 
   logoutBtn.addEventListener("click", async () => {
-    await signOut(auth);
+    try {
+      await signOut(auth);
+      alert("Logged out successfully!");
+    } catch (error) {
+      alert(error.message);
+    }
   });
-  </script>
+</script>
   
 </body>
 </html>
