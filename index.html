@@ -1,146 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d12">
-<title>FitTrack | Fitness & Karate Planner</title>
-<style>
-:root{--bg:#090d12;--panel:#111923;--panel2:#162230;--line:#263443;--text:#edf4f7;--muted:#9aabb8;--green:#38e08f;--green2:#1aa96a;--blue:#6bb8ff;--red:#ff7777;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17382e 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--green),#087a55);display:grid;place-items:center;color:#06150e;font-size:24px;font-weight:900}.brand h1{font-size:21px;margin:0;letter-spacing:.2px}.brand p{margin:0;color:var(--muted);font-size:12px}.date-pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:13px}
-.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:20px}.hero-main,.hero-side,.card{background:linear-gradient(145deg,rgba(22,34,48,.96),rgba(14,22,31,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 12px 35px #0003}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:clamp(26px,4vw,39px);line-height:1.12;margin:9px 0}.hero p{color:var(--muted);max-width:600px;margin:8px 0 18px}.primary{background:var(--green);color:#06150e;border:0;border-radius:11px;padding:11px 16px;font-weight:800}.secondary{background:#1b2a38;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:650}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-side{display:flex;flex-direction:column;justify-content:center;gap:12px}.ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--green) var(--progress,0%),#263443 0);position:relative}.ring:before{content:"";position:absolute;inset:9px;background:#111923;border-radius:50%}.ring strong{z-index:1;font-size:23px}.center{text-align:center}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin:5px 0}.stat small{color:var(--green)}
-nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin-bottom:8px}.tab{white-space:nowrap;background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 15px;border-radius:999px}.tab.active{background:#173b2c;border-color:#267c54;color:var(--green)}
-.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 0 15px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:4px 0;color:var(--muted)}.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#193b2e;color:var(--green);font-size:11px;font-weight:750}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted)}.check{accent-color:var(--green);width:18px;height:18px}.meal{padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal b{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.6px}.meal strong{display:block;margin:3px 0}.meal small{color:var(--muted)}
-.form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;background:#0b121a;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}
-.progressbar{height:9px;background:#263443;border-radius:99px;overflow:hidden;margin:9px 0}.progressbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:width .25s}
-.notice{background:#182b32;border:1px solid #285746;border-radius:13px;padding:13px;color:#c8e8d9;font-size:13px;margin-top:14px}.warning{background:#30251a;border-color:#66502e;color:#f1d9ad}
-.log-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.log-form input,.log-form select{background:#0b121a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;flex:1}
-.log-list{margin-top:10px}.log-entry{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:10px}.delete{background:none;border:0;color:var(--red);font-size:18px}
-footer{text-align:center;color:#70818f;font-size:12px;padding:28px 8px 12px}
-@media(max-width:760px){.app{padding:15px}.hero{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:auto 1fr;align-items:center}.ring{width:90px;height:90px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.date-pill{font-size:11px}}
-@media(max-width:390px){.form-row{grid-template-columns:1fr}.hero-main,.hero-side,.card{padding:17px}.stat{padding:12px}.stat strong{font-size:21px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f19">
+  <title>FitTrack — Fitness & Karate</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-<header>
- <div class="brand"><div class="logo">F</div><div><h1>FitTrack</h1><p>FITNESS • NUTRITION • KARATE</p></div></div>
- <div class="date-pill" id="today"></div>
-</header>
-<section class="hero">
- <div class="hero-main"><div class="eyebrow">Your daily performance hub</div><h2>Build healthy habits.<br><span style="color:var(--green)">Train with purpose.</span></h2><p>A balanced fitness companion for movement, nourishing meals, hydration, recovery and Shotokan karate practice.</p><div class="hero-actions"><button class="primary" onclick="showTab('workouts')">View today's plan ↗</button><button class="secondary" onclick="showTab('tracker')">Track my day</button></div></div>
- <div class="hero-side"><div class="ring" id="dailyRing"><strong id="ringText">0%</strong></div><div class="center"><b>Daily habits</b><div class="muted" id="habitCount">0 of 5 completed</div><small class="muted">Small consistent steps count.</small></div></div>
-</section>
-<section class="stats">
- <div class="stat"><div class="label">Workout minutes</div><strong id="minutesStat">0</strong><small>Today's activity</small></div>
- <div class="stat"><div class="label">Water logged</div><strong id="waterStat">0 ml</strong><small>Keep sipping regularly</small></div>
- <div class="stat"><div class="label">Meals logged</div><strong id="mealsStat">0</strong><small>Food entries today</small></div>
- <div class="stat"><div class="label">Karate practice</div><strong id="karateStat">Not yet</strong><small>Technique & focus</small></div>
-</section>
-<nav>
- <button class="tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
- <button class="tab" data-tab="workouts" onclick="showTab('workouts')">Exercise plan</button>
- <button class="tab" data-tab="nutrition" onclick="showTab('nutrition')">Nutrition</button>
- <button class="tab" data-tab="karate" onclick="showTab('karate')">Karate dojo</button>
- <button class="tab" data-tab="tracker" onclick="showTab('tracker')">Daily tracker</button>
- <button class="tab" data-tab="profile" onclick="showTab('profile')">My profile</button>
-</nav>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FitTrack<small>FITNESS & KARATE</small></span></a>
+      <nav id="nav">
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="workout">◈ <span>Workout tracker</span></button>
+        <button class="nav-link" data-page="karate">🥋 <span>Karate training</span></button>
+        <button class="nav-link" data-page="diet">♧ <span>Diet planner</span></button>
+        <button class="nav-link" data-page="water">◉ <span>Water intake</span></button>
+        <button class="nav-link" data-page="bmi">⌁ <span>BMI calculator</span></button>
+        <button class="nav-link" data-page="plans">▤ <span>Training plans</span></button>
+        <button class="nav-link" data-page="videos">▷ <span>Exercise library</span></button>
+        <button class="nav-link" data-page="reminders">◷ <span>Reminders</span></button>
+        <button class="nav-link" data-page="profile">◎ <span>Profile</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Your progress stays on this device</div>
+    </aside>
 
-<section class="view active" id="overview">
- <div class="section-head"><div><h2>Today's overview</h2><p>A flexible routine. Adjust it around school, coaching and how you feel.</p></div><span class="tag">HEALTH FIRST</span></div>
- <div class="grid">
-  <div class="card"><h3>Today's movement</h3><p>Choose comfortable effort and warm up first.</p><div class="item"><div><strong>Warm-up & mobility</strong><small>5–8 minutes</small></div><span>◌</span></div><div class="item"><div><strong>General fitness</strong><small>15–20 minutes</small></div><span>◌</span></div><div class="item"><div><strong>Cool-down</strong><small>5 minutes</small></div><span>◌</span></div><button class="secondary" style="margin-top:12px" onclick="showTab('workouts')">See exercise plan</button></div>
-  <div class="card"><h3>Today's food rhythm</h3><p>Eat regular, varied meals and snacks to support growth and training.</p><div class="meal"><b>Breakfast</b><strong>Idli or dosa + sambar + fruit</strong><small>Include a protein-rich food.</small></div><div class="meal"><b>Lunch</b><strong>Rice/roti + dal + vegetables + curd</strong><small>Add eggs, paneer or another protein choice.</small></div><div class="meal"><b>Snack</b><strong>Banana + nuts or milk</strong><small>Useful around training.</small></div><button class="secondary" style="margin-top:12px" onclick="showTab('nutrition')">See meal ideas</button></div>
- </div>
- <div class="notice">This planner is for general wellbeing, not weight loss or medical advice. At 16, your body is still developing: eat enough, sleep well, and involve a parent/guardian and qualified coach in training decisions.</div>
-</section>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="todayLabel">YOUR FITNESS SPACE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="date-chip" id="dateChip"></span><button class="avatar" id="avatarBtn">FT</button></div>
+      </header>
 
-<section class="view" id="workouts">
- <div class="section-head"><div><h2>Exercise plan</h2><p>Beginner-friendly general fitness. Keep good form and take rest breaks.</p></div><span class="tag">20–35 MIN</span></div>
- <div class="grid">
-  <div class="card"><h3>Warm-up · 5–8 min</h3><div id="warmList"></div></div>
-  <div class="card"><h3>Strength & stability · 12–15 min</h3><div id="strengthList"></div></div>
-  <div class="card"><h3>Mobility & cool-down · 5–8 min</h3><div id="coolList"></div></div>
-  <div class="card"><h3>Recovery checklist</h3><div id="recoveryList"></div><div class="notice warning">Stop if you feel pain, dizzy or unwell. Avoid max-effort testing or adding extra sessions to make up missed workouts.</div></div>
- </div>
-</section>
+      <section class="page active" id="page-dashboard">
+        <div class="welcome panel">
+          <div><p class="eyebrow">SMALL STEPS. STRONG HABITS.</p><h2>Build your best routine.</h2><p>Track training, food, hydration and karate practice in one place.</p><button class="primary" data-go="plans">Explore training plans <span>→</span></button></div>
+          <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-bolt">FIT<span>+</span></div><div class="float-tag">MOVE WITH PURPOSE</div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">◈</span><p>Workouts completed</p><strong id="statWorkouts">0</strong><small>This device</small></article>
+          <article class="stat-card"><span class="stat-icon blue">◉</span><p>Water today</p><strong id="statWater">0 <em>glasses</em></strong><small id="waterTargetLabel">Daily hydration log</small></article>
+          <article class="stat-card"><span class="stat-icon orange">🥋</span><p>Karate sessions</p><strong id="statKarate">0</strong><small>Sessions logged</small></article>
+          <article class="stat-card"><span class="stat-icon green">▤</span><p>Plan progress</p><strong id="statPlan">0%</strong><small id="statPlanLabel">Choose a plan to begin</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="section-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Weekly progress</h3></div><span class="pill">Last 7 days</span></div><div class="chart" id="weeklyChart"></div><div class="chart-legend"><span><i></i> Completed workouts</span></div></article>
+          <article class="panel"><div class="section-head"><div><p class="eyebrow">TODAY'S FOCUS</p><h3>Quick actions</h3></div></div><div class="quick-list">
+            <button data-go="workout"><span class="quick-icon purple">◈</span><span><b>Log a workout</b><small>Record your activity</small></span><strong>→</strong></button>
+            <button data-go="water"><span class="quick-icon blue">◉</span><span><b>Track water</b><small>Update your hydration</small></span><strong>→</strong></button>
+            <button data-go="karate"><span class="quick-icon orange">🥋</span><span><b>Karate practice</b><small>Log kata or kumite practice</small></span><strong>→</strong></button>
+            <button data-go="reminders"><span class="quick-icon green">◷</span><span><b>Set a reminder</b><small>Build a daily routine</small></span><strong>→</strong></button>
+          </div></article>
+        </div>
+        <article class="panel"><div class="section-head"><div><p class="eyebrow">KEEP IT CONSISTENT</p><h3>Today's checklist</h3></div><span class="pill" id="checkCount">0 / 3 done</span></div><div class="checklist"><label><input type="checkbox" data-check="warmup"> Complete a comfortable warm-up</label><label><input type="checkbox" data-check="movement"> Do today's planned movement</label><label><input type="checkbox" data-check="recovery"> Take time to recover and rest</label></div></article>
+      </section>
 
-<section class="view" id="nutrition">
- <div class="section-head"><div><h2>Nutrition & meal ideas</h2><p>Mix vegetarian and non-vegetarian choices. Portions should match your appetite and needs.</p></div><span class="tag">BALANCED FUEL</span></div>
- <div class="grid">
-  <div class="card"><h3>Sample day of meals</h3>
-   <div class="meal"><b>Breakfast</b><strong>Idli/dosa with sambar, plus fruit</strong><small>Alternative: oats with milk, nuts and banana.</small></div>
-   <div class="meal"><b>Mid-morning</b><strong>Seasonal fruit + curd or a handful of nuts</strong><small>Choose what is available and suits you.</small></div>
-   <div class="meal"><b>Lunch</b><strong>Rice/roti, dal, vegetables and curd</strong><small>Optional: egg, fish or chicken as part of a balanced meal.</small></div>
-   <div class="meal"><b>Before/after training</b><strong>Banana, milk, curd sandwich or peanut chikki</strong><small>Have a snack if hungry; drink water.</small></div>
-   <div class="meal"><b>Dinner</b><strong>Roti/rice with paneer, dal, egg or chicken and vegetables</strong><small>Eat enough to feel comfortably satisfied.</small></div>
+      <section class="page" id="page-workout">
+        <div class="page-intro"><p class="eyebrow">MOVE • RECORD • REVIEW</p><h2>Workout tracker</h2><p>Log activity at a comfortable level. Rest days are part of training.</p></div>
+        <div class="two-col">
+          <form class="panel form-grid" id="workoutForm"><h3 class="full">Log a workout</h3><label>Activity<input name="activity" required placeholder="e.g. brisk walk, mobility"></label><label>Duration (minutes)<input name="duration" type="number" min="1" max="300" required placeholder="30"></label><label>Intensity<select name="intensity"><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label><label>Date<input name="date" type="date" required></label><label class="full">Notes<textarea name="notes" rows="2" placeholder="How did it feel?"></textarea></label><button class="primary full">Save workout</button></form>
+          <article class="panel"><p class="eyebrow">YOUR LOG</p><h3>Recent workouts</h3><div id="workoutList" class="entry-list empty-state">No workouts logged yet.</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-karate">
+        <div class="page-intro"><p class="eyebrow">SHOTOKAN • KATA • KUMITE</p><h2>Karate training</h2><p>Build skill with coach-supervised practice, good technique and recovery.</p></div>
+        <div class="feature-grid">
+          <article class="panel karate-card"><div class="big-emoji">🥋</div><h3>Kata practice</h3><p>Work on stance, balance, rhythm and precision. Ask your instructor which kata to focus on.</p><button class="secondary" data-karate="Kata practice">Log kata session</button></article>
+          <article class="panel karate-card"><div class="big-emoji">🥊</div><h3>Kumite practice</h3><p>Practice distance, timing, control and awareness with your instructor's safety rules.</p><button class="secondary" data-karate="Kumite practice">Log kumite session</button></article>
+          <article class="panel karate-card"><div class="big-emoji">🧘</div><h3>Mobility & recovery</h3><p>Gentle mobility, breathing and recovery work can support consistent training.</p><button class="secondary" data-karate="Mobility & recovery">Log recovery session</button></article>
+        </div>
+        <article class="panel"><div class="section-head"><h3>Karate session history</h3><span class="pill" id="karateCount">0 sessions</span></div><div id="karateList" class="entry-list empty-state">No karate sessions logged yet.</div></article>
+      </section>
+
+      <section class="page" id="page-diet">
+        <div class="page-intro"><p class="eyebrow">FUEL • ENJOY • RECOVER</p><h2>Balanced meal planner</h2><p>Flexible meal ideas for everyday nourishment. Adjust portions to your appetite and needs.</p></div>
+        <div class="panel diet-controls"><label>Food preference<select id="foodPreference"><option value="both">Vegetarian + non-vegetarian</option><option value="veg">Vegetarian</option><option value="nonveg">Include non-vegetarian options</option></select></label><label>Plan day<select id="mealDay"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option><option value="4">Day 4</option><option value="5">Day 5</option><option value="6">Day 6</option><option value="7">Day 7</option></select></label><button class="primary" id="generateMeals">Show meal ideas</button></div>
+        <div class="meal-grid" id="mealGrid"></div><p class="note">Nutrition note: This is a general idea list, not a medical diet or weight-loss plan. Eat regular, satisfying meals, include varied foods, and speak with a parent/guardian and qualified dietitian for individual nutrition needs.</p>
+      </section>
+
+      <section class="page" id="page-water">
+        <div class="page-intro"><p class="eyebrow">HYDRATION CHECK-IN</p><h2>Water intake</h2><p>Log what you drink. Needs vary with weather, activity and individual health.</p></div>
+        <article class="panel water-panel"><div class="water-visual"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span id="waterBig">0</span></div></div><div class="water-content"><p class="eyebrow">TODAY'S LOG</p><h2><span id="waterNumber">0</span> glasses</h2><p>Use this as a simple record, not a strict target. Drink when thirsty and follow your coach or clinician's advice during training or hot weather.</p><div class="button-row"><button class="primary" id="addWater">+ Add a glass</button><button class="secondary" id="removeWater">− Remove</button><button class="text-button" id="resetWater">Reset today</button></div><p class="note" id="waterMessage"></p></div></article>
+      </section>
+
+      <section class="page" id="page-bmi">
+        <div class="page-intro"><p class="eyebrow">HEALTH INFORMATION</p><h2>BMI calculator</h2><p>For learning only. BMI is a screening measure, not a diagnosis or a judgement of health.</p></div>
+        <div class="two-col">
+          <form class="panel form-grid" id="bmiForm"><h3 class="full">Enter measurements</h3><label>Height (cm)<input type="number" name="height" min="80" max="230" step="0.1" required placeholder="e.g. 160"></label><label>Weight (kg)<input type="number" name="weight" min="20" max="300" step="0.1" required placeholder="e.g. 55"></label><button class="primary full">Calculate BMI</button><p class="note full">For anyone under 18, BMI needs age- and sex-specific growth charts and professional interpretation. This calculator will not label a teen's result.</p></form>
+          <article class="panel bmi-result"><p class="eyebrow">YOUR RESULT</p><div class="bmi-number" id="bmiValue">—</div><h3 id="bmiHeading">Ready when you are</h3><p id="bmiText">Enter your measurements to see the calculation.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-plans">
+        <div class="page-intro"><p class="eyebrow">CHOOSE YOUR JOURNEY</p><h2>Animated training plans</h2><p>Select a duration. Your day-by-day plan animates as you move through it.</p></div>
+        <div class="plan-selector" id="planSelector"><button class="plan-option active" data-days="7">7 days</button><button class="plan-option" data-days="15">15 days</button><button class="plan-option" data-days="30">30 days</button></div>
+        <article class="panel plan-panel"><div class="section-head"><div><p class="eyebrow" id="planEyebrow">7-DAY STARTER</p><h3 id="planTitle">Build a steady routine</h3></div><span class="pill" id="planProgressText">0 / 7 completed</span></div><div class="progress-track"><div class="progress-fill" id="planProgress"></div></div><div class="plan-day-nav"><button class="secondary" id="prevDay">← Previous</button><strong id="dayLabel">Day 1 of 7</strong><button class="secondary" id="nextDay">Next →</button></div><div class="day-card" id="dayCard"><div class="day-number" id="dayNumber">01</div><div class="day-info"><span class="pill" id="dayType">MOVEMENT</span><h3 id="dayName">Easy full-body movement</h3><p id="dayDescription">Start gently and focus on comfortable movement.</p><ul id="dayTasks"></ul><p class="note" id="dayTip"></p><button class="primary" id="completeDay">Mark day complete</button></div></div><div class="day-dots" id="dayDots"></div></article>
+        <p class="note">Plans are adaptable examples, not a requirement to train every day. Follow your instructor, take rest when needed and stop if you feel unwell or experience pain.</p>
+      </section>
+
+      <section class="page" id="page-videos">
+        <div class="page-intro"><p class="eyebrow">LEARN THE MOVEMENT</p><h2>Exercise video library</h2><p>Search for a movement and open a guided video from a trusted source.</p></div>
+        <div class="panel video-search"><input id="videoSearch" placeholder="Search mobility, warm-up, kata..." aria-label="Search videos"><span>⌕</span></div><div class="video-grid" id="videoGrid"></div><p class="note">Video links open YouTube search results, not an embedded or vetted lesson. Choose age-appropriate instruction and ask your coach to check technique.</p>
+      </section>
+
+      <section class="page" id="page-reminders">
+        <div class="page-intro"><p class="eyebrow">MAKE SPACE FOR GOOD HABITS</p><h2>Daily reminders</h2><p>Create reminders for practice, hydration, meals or rest. Browser notifications require permission.</p></div>
+        <div class="two-col">
+          <form class="panel form-grid" id="reminderForm"><h3 class="full">Add a reminder</h3><label class="full">Reminder name<input name="title" required placeholder="e.g. Evening karate class"></label><label>Time<input name="time" type="time" required></label><label>Repeat<select name="repeat"><option>Every day</option><option>Weekdays</option><option>Weekends</option></select></label><button class="primary full">Add reminder</button><button class="secondary full" type="button" id="notifyPermission">Enable browser notifications</button><p class="note full" id="notificationStatus">Notifications work only while this site is open and permission is granted.</p></form>
+          <article class="panel"><p class="eyebrow">YOUR ROUTINE</p><h3>Saved reminders</h3><div id="reminderList" class="entry-list empty-state">No reminders added yet.</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><p class="eyebrow">YOUR SPACE</p><h2>Profile & settings</h2><p>Set a display name and training preferences for this device.</p></div>
+        <form class="panel form-grid" id="profileForm"><h3 class="full">Your profile</h3><label>Name<input name="name" maxlength="40" placeholder="Your name"></label><label>Training focus<select name="focus"><option>General fitness</option><option>Karate / Kumite</option><option>Mobility & flexibility</option><option>Healthy daily habits</option></select></label><label class="full">About your routine<textarea name="about" rows="3" placeholder="Optional notes"></textarea></label><button class="primary full">Save profile</button><p class="note full">This is a local profile, not an online account. Your data is stored in this browser on this device. Do not enter passwords or sensitive information.</p></form>
+        <article class="panel danger-zone"><h3>Data controls</h3><p>Export a backup or clear the information stored by this website on this device.</p><div class="button-row"><button class="secondary" id="exportData">Export my data</button><button class="danger" id="clearData">Clear all local data</button></div></article>
+      </section>
+
+      <footer>FITTRACK <span>•</span> TRAIN SMART. RECOVER WELL. STAY CONSISTENT.</footer>
+    </main>
   </div>
-  <div class="card"><h3>Build a balanced plate</h3><div class="item"><div><strong>Energy foods</strong><small>Rice, roti, oats, potatoes</small></div><span>🍚</span></div><div class="item"><div><strong>Protein foods</strong><small>Dal, beans, eggs, milk, paneer, fish or chicken</small></div><span>🥚</span></div><div class="item"><div><strong>Colour & fibre</strong><small>Vegetables and seasonal fruits</small></div><span>🥦</span></div><div class="item"><div><strong>Healthy fats</strong><small>Nuts, seeds and suitable cooking oils</small></div><span>🥜</span></div><div class="notice">No calorie target or restrictive diet is set here. Food needs vary with growth, activity and health. A registered dietitian can help with individual nutrition needs.</div></div>
- </div>
-</section>
-
-<section class="view" id="karate">
- <div class="section-head"><div><h2>Shotokan karate dojo</h2><p>Technique quality, control, awareness and recovery before intensity.</p></div><span class="tag">KUMITE SUPPORT</span></div>
- <div class="grid">
-  <div class="card"><h3>Technique practice · 10–15 min</h3><div id="karateList"></div><div class="notice">Practice in a clear space, at controlled speed. Use your instructor's guidance for stance, distance and technique corrections.</div></div>
-  <div class="card"><h3>Kumite skill focus</h3><div class="item"><div><strong>Distance awareness</strong><small>Move in and out with control; do not rush.</small></div>01</div><div class="item"><div><strong>Footwork rhythm</strong><small>Light, balanced steps with hands up.</small></div>02</div><div class="item"><div><strong>Decision-making</strong><small>Choose one simple, coached combination.</small></div>03</div><div class="item"><div><strong>Composure</strong><small>Reset your breathing and focus on the next action.</small></div>04</div></div>
-  <div class="card"><h3>Training journal</h3><p>Record what you practised and one thing to discuss with your coach.</p><div class="field" style="margin-top:12px"><label>Practice notes</label><input id="karateNotes" placeholder="e.g. balanced footwork, timing..."></div><button class="primary" style="margin-top:10px" onclick="saveNotes()">Save notes</button><p id="notesSaved" class="muted"></p></div>
-  <div class="card"><h3>Safety & recovery</h3><div class="item"><div><strong>Supervised sparring only</strong><small>Use appropriate protective equipment and dojo rules.</small></div>✓</div><div class="item"><div><strong>Rest between hard sessions</strong><small>Coordinate workload with your coach.</small></div>✓</div><div class="item"><div><strong>Technique over power</strong><small>Do not practise full-power strikes on people.</small></div>✓</div></div>
- </div>
-</section>
-
-<section class="view" id="tracker">
- <div class="section-head"><div><h2>Daily tracker</h2><p>Your entries are saved in this browser on this device.</p></div><button class="secondary" onclick="resetToday()">Reset today's logs</button></div>
- <div class="grid">
-  <div class="card"><h3>Daily habits</h3><p>Tick when completed.</p><div id="habitList"></div><div class="progressbar"><span id="habitBar"></span></div><small class="muted" id="habitLabel">0% completed</small></div>
-  <div class="card"><h3>Water tracker</h3><p>Log a glass or bottle; drink regularly and according to thirst and conditions.</p><div class="center" style="padding:12px"><strong id="waterBig" style="font-size:30px">0 ml</strong><p class="muted">Logged today</p></div><div class="log-form"><button class="secondary" onclick="addWater(200)">+ 200 ml</button><button class="secondary" onclick="addWater(300)">+ 300 ml</button><button class="secondary" onclick="addWater(500)">+ 500 ml</button></div></div>
-  <div class="card"><h3>Meal log</h3><p>Log meals without calorie counting.</p><div class="log-form"><input id="mealInput" placeholder="What did you eat?"><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select><button class="primary" onclick="addMeal()">Add</button></div><div class="log-list" id="mealLog"></div></div>
-  <div class="card"><h3>Activity log</h3><p>Record a completed activity and its duration.</p><div class="log-form"><input id="activityInput" placeholder="Activity e.g. karate class"><input id="activityMinutes" type="number" min="1" max="300" placeholder="Minutes"><button class="primary" onclick="addActivity()">Add</button></div><div class="log-list" id="activityLog"></div></div>
- </div>
-</section>
-
-<section class="view" id="profile">
- <div class="section-head"><div><h2>My profile</h2><p>Optional details to label your dashboard. This page does not calculate medical or weight targets.</p></div></div>
- <div class="card"><div class="form-row"><div class="field"><label>Your name</label><input id="profileName" placeholder="Enter your name"></div><div class="field"><label>Age</label><input id="profileAge" type="number" min="10" max="100" placeholder="e.g. 16"></div><div class="field"><label>Food preference</label><select id="foodPref"><option>Vegetarian + non-vegetarian</option><option>Vegetarian</option><option>Non-vegetarian</option></select></div><div class="field"><label>Main focus</label><select id="goal"><option>General fitness & healthy development</option><option>Karate skill development</option><option>Mobility & wellbeing</option></select></div></div><button class="primary" style="margin-top:16px" onclick="saveProfile()">Save profile</button><p class="muted" id="profileSaved"></p><div class="notice">Your profile is stored locally in this browser. Avoid entering private or sensitive information on a shared device.</div></div>
-</section>
-<footer>FitTrack • Move well, eat well, recover well. This tool is educational and does not replace advice from a healthcare professional or qualified karate coach.</footer>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-const todayKey=new Date().toISOString().slice(0,10);
-const defaultData={date:todayKey,habits:[false,false,false,false,false],water:0,meals:[],activities:[],notes:"",profile:{}};
-let data=loadData();
-function loadData(){try{let d=JSON.parse(localStorage.getItem('fittrack-'+todayKey));return d?{...defaultData,...d,date:todayKey}: {...defaultData}}catch(e){return {...defaultData}}}
-function save(){localStorage.setItem('fittrack-'+todayKey,JSON.stringify(data));renderStats()}
-$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-function showTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
-const lists={
-warmList:['March gently in place · 1 min','Shoulder circles · 30 sec','Hip and ankle mobility · 2 min','Easy dynamic movements · 2 min'],
-strengthList:['Bodyweight squats · 2 sets of 8','Wall or incline push-ups · 2 sets of 6–10','Bird-dog · 2 sets of 6 each side','Glute bridges · 2 sets of 10'],
-coolList:['Easy walk and slow breathing · 2 min','Gentle calf and thigh stretches','Shoulder and back mobility'],
-recoveryList:['Drink water regularly','Eat regular meals and snacks','Take a rest day when needed','Aim for 8–10 hours of sleep'],
-karateList:['Stance transitions · 2 min','Kihon basics at controlled speed · 3 min','Kata sections with accurate form · 5 min','Shadow footwork and guard · 3 min']
-};
-function fillList(id,items){$(id).innerHTML=items.map((x,i)=>`<div class="item"><div><strong>${x}</strong><small>Focus on comfort and technique</small></div><span class="tag">${i+1}</span></div>`).join('')}
-Object.entries(lists).forEach(([id,items])=>fillList(id,items));
-const habits=['Complete a suitable movement session','Eat regular, balanced meals','Drink water regularly','Take time to relax and recover','Get a good night of sleep'];
-function renderHabits(){$('habitList').innerHTML=habits.map((h,i)=>`<label class="item"><span><strong>${h}</strong></span><input class="check" type="checkbox" ${data.habits[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"></label>`).join('');let n=data.habits.filter(Boolean).length,p=Math.round(n/5*100);$('habitBar').style.width=p+'%';$('habitLabel').textContent=p+'% completed';$('habitCount').textContent=n+' of 5 completed';$('dailyRing').style.setProperty('--progress',(p*3.6)+'deg');$('ringText').textContent=p+'%'}
-function toggleHabit(i,v){data.habits[i]=v;save();renderHabits()}
-function renderStats(){$('waterStat').textContent=data.water+' ml';$('waterBig').textContent=data.water+' ml';$('mealsStat').textContent=data.meals.length;$('minutesStat').textContent=data.activities.reduce((s,a)=>s+a.minutes,0);$('karateStat').textContent=data.activities.some(a=>a.name.toLowerCase().includes('karate'))?'Logged':'Not yet';renderHabits();renderLogs()}
-function addWater(n){data.water+=n;save()}
-function addMeal(){let v=$('mealInput').value.trim();if(!v)return;data.meals.push({name:v,type:$('mealType').value});$('mealInput').value='';save()}
-function addActivity(){let name=$('activityInput').value.trim(),minutes=Number($('activityMinutes').value);if(!name||!Number.isFinite(minutes)||minutes<1||minutes>300){alert('Enter an activity and a duration from 1 to 300 minutes.');return}data.activities.push({name,minutes});$('activityInput').value='';$('activityMinutes').value='';save()}
-function removeEntry(type,i){data[type].splice(i,1);save()}
-function renderLogs(){$('mealLog').innerHTML=data.meals.map((m,i)=>`<div class="log-entry"><span><b>${m.type}</b> · ${escapeHTML(m.name)}</span><button class="delete" onclick="removeEntry('meals',${i})" aria-label="Delete meal">×</button></div>`).join('')||'<p class="muted">No meals logged yet.</p>';$('activityLog').innerHTML=data.activities.map((a,i)=>`<div class="log-entry"><span>${escapeHTML(a.name)} <small class="muted">· ${a.minutes} min</small></span><button class="delete" onclick="removeEntry('activities',${i})" aria-label="Delete activity">×</button></div>`).join('')||'<p class="muted">No activities logged yet.</p>'}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function resetToday(){if(confirm("Clear today's habits, water, meals and activity logs?")){data={...defaultData};save()}}
-function saveNotes(){data.notes=$('karateNotes').value;save();$('notesSaved').textContent='Notes saved on this device.'}
-function saveProfile(){data.profile={name:$('profileName').value,age:$('profileAge').value,food:$('foodPref').value,goal:$('goal').value};save();$('profileSaved').textContent='Profile saved on this device.'}
-function loadProfile(){let p=data.profile||{};$('profileName').value=p.name||'';$('profileAge').value=p.age||'';$('foodPref').value=p.food||'Vegetarian + non-vegetarian';$('goal').value=p.goal||'General fitness & healthy development';$('karateNotes').value=data.notes||''}
-renderStats();loadProfile();
-</script>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
