@@ -4,3 +4,200 @@
 @media(max-width:1100px){.main{padding:25px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.feature-grid,.meal-grid,.video-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .25s;width:260px;box-shadow:15px 0 40px #0006}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 15px}.mobile-menu{display:block;margin-right:12px}.topbar{justify-content:flex-start;gap:8px}.topbar>div:nth-child(2){flex:1}.topbar h1{font-size:21px}.date-chip{display:none}.top-actions{margin-left:auto}.welcome{padding:20px;min-height:230px}.welcome-art{width:120px;opacity:.65;position:absolute;right:-20px;bottom:0}.welcome>div:first-child{position:relative;z-index:2}.welcome h2{font-size:27px;max-width:260px}.welcome p:not(.eyebrow){max-width:260px;font-size:12px}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:23px}.two-col{grid-template-columns:1fr}.feature-grid,.meal-grid,.video-grid{grid-template-columns:1fr}.water-panel{gap:15px;padding:17px}.water-visual{width:115px}.water-glass{width:75px;height:120px}.water-content h2{font-size:27px}.form-grid{grid-template-columns:1fr}.form-grid>*{grid-column:1}.day-card{padding:15px;gap:12px}.day-number{font-size:39px}.day-info h3{font-size:16px}.checklist{display:grid;gap:12px}.plan-day-nav button{padding:9px}.page-intro h2{font-size:25px}.panel{padding:17px}}
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-card p{font-size:10px}.welcome-art{display:none}.water-panel{display:block}.water-visual{margin:0 auto 20px}.diet-controls{display:grid}.diet-controls label{min-width:0}.plan-selector{justify-content:space-between}.plan-option{padding:9px 13px}}
+/* ==========================================
+   PROFESSIONAL DIET PLANNER DESIGN
+========================================== */
+
+.diet-controls {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.diet-controls label {
+  flex: 1;
+  min-width: 180px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.diet-controls select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+}
+
+.dish-counter {
+  padding: 12px;
+  font-size: 13px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.professional-meal-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  animation: mealAppear 0.35s ease both;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.professional-meal-card:hover {
+  transform: translateY(-5px);
+  border-color: #8870ff;
+}
+
+@keyframes mealAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.meal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.meal-card-icon {
+  font-size: 35px;
+}
+
+.meal-type-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9b8aff;
+  letter-spacing: 1px;
+}
+
+.professional-meal-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.professional-meal-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.75;
+  min-height: 40px;
+}
+
+.meal-nutrition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-nutrition span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.meal-nutrition strong {
+  font-size: 14px;
+  color: inherit;
+  opacity: 1;
+}
+
+.meal-select-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #7257e8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.meal-select-btn:hover {
+  background: #8a72ff;
+}
+
+.meal-select-btn.selected {
+  background: #188c65;
+}
+
+.diet-schedule-panel {
+  margin-top: 25px;
+}
+
+.meal-schedule-group {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-schedule-group h4 {
+  margin-bottom: 12px;
+  color: #9b8aff;
+}
+
+.meal-schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.meal-schedule-item button {
+  background: rgba(220, 70, 70, 0.12);
+  color: #ef7777;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.diet-actions {
+  margin-top: 22px;
+}
+
+.diet-empty {
+  padding: 25px 10px;
+  text-align: center;
+  opacity: 0.65;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diet-controls {
+    align-items: stretch;
+  }
+
+  .meal-schedule-item {
+    align-items: flex-start;
+  }
+}
