@@ -95,13 +95,102 @@
         </div>
         <article class="panel"><div class="section-head"><h3>Karate session history</h3><span class="pill" id="karateCount">0 sessions</span></div><div id="karateList" class="entry-list empty-state">No karate sessions logged yet.</div></article>
       </section>
+<section class="page" id="page-diet">
 
-      <section class="page" id="page-diet">
-        <div class="page-intro"><p class="eyebrow">FUEL • ENJOY • RECOVER</p><h2>Balanced meal planner</h2><p>Flexible meal ideas for everyday nourishment. Adjust portions to your appetite and needs.</p></div>
-        <div class="panel diet-controls"><label>Food preference<select id="foodPreference"><option value="both">Vegetarian + non-vegetarian</option><option value="veg">Vegetarian</option><option value="nonveg">Include non-vegetarian options</option></select></label><label>Plan day<select id="mealDay"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option><option value="4">Day 4</option><option value="5">Day 5</option><option value="6">Day 6</option><option value="7">Day 7</option></select></label><button class="primary" id="generateMeals">Show meal ideas</button></div>
-        <div class="meal-grid" id="mealGrid"></div><p class="note">Nutrition note: This is a general idea list, not a medical diet or weight-loss plan. Eat regular, satisfying meals, include varied foods, and speak with a parent/guardian and qualified dietitian for individual nutrition needs.</p>
-      </section>
+  <div class="page-intro">
+    <p class="eyebrow">FUEL • ENJOY • RECOVER</p>
+    <h2>Professional Diet Planner</h2>
+    <p>Choose balanced meals and monitor your daily nutrition.</p>
+  </div>
 
+  <!-- Nutrition summary -->
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-icon green">🥗</span>
+      <p>Selected dishes</p>
+      <strong id="selectedCount">0</strong>
+      <small id="selectedMealLabel">0 dishes</small>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon orange">🔥</span>
+      <p>Total calories</p>
+      <strong id="totalDietCalories">0 kcal</strong>
+      <small>Selected meals</small>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon blue">💪</span>
+      <p>Total protein</p>
+      <strong id="totalDietProtein">0 g</strong>
+      <small>Selected meals</small>
+    </article>
+  </div>
+
+  <!-- Filters -->
+  <div class="panel diet-controls">
+
+    <label>
+      Food preference
+      <select id="foodPreference">
+        <option value="all">Vegetarian + Non-vegetarian</option>
+        <option value="veg">Vegetarian only</option>
+        <option value="nonveg">Non-vegetarian only</option>
+      </select>
+    </label>
+
+    <label>
+      Meal category
+      <select id="mealCategory">
+        <option value="all">All meals</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="midmorning">Mid-morning</option>
+        <option value="lunch">Lunch</option>
+        <option value="preworkout">Pre-workout</option>
+        <option value="dinner">Dinner</option>
+      </select>
+    </label>
+
+    <div class="dish-counter">
+      Available dishes: <strong id="dishCount">21</strong>
+    </div>
+
+  </div>
+
+  <!-- Meal cards -->
+  <div class="meal-grid" id="professionalMealGrid"></div>
+
+  <!-- Daily meal schedule -->
+  <article class="panel diet-schedule-panel">
+
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">YOUR DAILY NUTRITION</p>
+        <h3>My Daily Meal Schedule</h3>
+      </div>
+      <span class="pill">Meal planner</span>
+    </div>
+
+    <div id="dailyMealSchedule">
+      <p class="diet-empty">
+        Select dishes to create your daily meal schedule.
+      </p>
+    </div>
+
+    <div class="button-row diet-actions">
+      <button class="primary" id="saveDiet">Save meal plan</button>
+      <button class="secondary" id="clearDiet">Clear meal plan</button>
+    </div>
+
+  </article>
+
+  <p class="note">
+    Nutrition values are estimates and depend on ingredients and portion sizes.
+    Adjust meals to your needs and seek qualified dietary advice when necessary.
+  </p>
+
+</section>
+     
       <section class="page" id="page-water">
         <div class="page-intro"><p class="eyebrow">HYDRATION CHECK-IN</p><h2>Water intake</h2><p>Log what you drink. Needs vary with weather, activity and individual health.</p></div>
         <article class="panel water-panel"><div class="water-visual"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span id="waterBig">0</span></div></div><div class="water-content"><p class="eyebrow">TODAY'S LOG</p><h2><span id="waterNumber">0</span> glasses</h2><p>Use this as a simple record, not a strict target. Drink when thirsty and follow your coach or clinician's advice during training or hot weather.</p><div class="button-row"><button class="primary" id="addWater">+ Add a glass</button><button class="secondary" id="removeWater">− Remove</button><button class="text-button" id="resetWater">Reset today</button></div><p class="note" id="waterMessage"></p></div></article>
