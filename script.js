@@ -263,3 +263,13 @@ function initializeDietPlanner() {
 }
 
 initializeDietPlanner();
+    // Redirect to main page once logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        statusText.textContent = `Signed in as ${user.email}. Redirecting...`;
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1000);
+      }
+    });
+
