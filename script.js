@@ -1,61 +1,265 @@
-const KEY = "fittrack_v1";
-const today = () => new Date().toISOString().slice(0,10);
-const defaultData = () => ({workouts:[],karate:[],water:{date:today(),count:0},reminders:[],profile:{name:"",focus:"General fitness",about:""},plan:{days:7,completed:[],current:1},checks:{date:today(),warmup:false,movement:false,recovery:false}});
-let data;
-try { data = {...defaultData(), ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch { data = defaultData(); }
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll();}
-function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300);}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("pageTitle").textContent=({dashboard:"Dashboard",workout:"Workout tracker",karate:"Karate training",diet:"Diet planner",water:"Water intake",bmi:"BMI calculator",plans:"Training plans",videos:"Exercise video library",reminders:"Daily reminders",profile:"Profile"})[name]||"FitTrack";document.getElementById("sidebar").classList.remove("open");}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-document.getElementById("avatarBtn").addEventListener("click",()=>showPage("profile"));
-document.getElementById("dateChip").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
-document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}).toUpperCase();
-document.querySelectorAll('input[type="date"]').forEach(i=>i.value=today());
-if(data.water.date!==today())data.water={date:today(),count:0};
-if(data.checks.date!==today())data.checks={date:today(),warmup:false,movement:false,recovery:false};
+/* ==========================================
+   FITTRACK - PROFESSIONAL DIET PLANNER
+========================================== */
 
-document.getElementById("workoutForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);data.workouts.unshift({id:Date.now(),activity:f.get("activity"),duration:+f.get("duration"),intensity:f.get("intensity"),date:f.get("date"),notes:f.get("notes")});e.target.reset();e.target.elements.date.value=today();save();toast("Workout saved.");});
-document.getElementById("karateCount").textContent=data.karate.length+" sessions";
-document.querySelectorAll("[data-karate]").forEach(b=>b.addEventListener("click",()=>{data.karate.unshift({id:Date.now(),activity:b.dataset.karate,date:today()});save();toast("Karate session logged.");}));
-function listEntries(target,items,formatter){const el=document.getElementById(target);el.innerHTML=items.length?items.slice(0,12).map(x=>formatter(x)).join(""):'<div class="empty-state">Nothing here yet. Add your first entry.</div>';el.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{const id=+b.dataset.delete;data[target==="workoutList"?"workouts":target==="karateList"?"karate":"reminders"]=data[target==="workoutList"?"workouts":target==="karateList"?"karate":"reminders"].filter(x=>x.id!==id);save();}));}
-function renderLists(){listEntries("workoutList",data.workouts,x=>`<div class="entry"><div><b>${esc(x.activity)} · ${x.duration} min</b><small>${esc(x.date)} · ${esc(x.intensity)} ${x.notes?"· "+esc(x.notes):""}</small></div><button class="delete" data-delete="${x.id}">×</button></div>`);listEntries("karateList",data.karate,x=>`<div class="entry"><div><b>${esc(x.activity)}</b><small>${esc(x.date)}</small></div><button class="delete" data-delete="${x.id}">×</button></div>`);listEntries("reminderList",data.reminders,x=>`<div class="entry"><div><b>${esc(x.title)}</b><small>${esc(x.time)} · ${esc(x.repeat)}</small></div><button class="delete" data-delete="${x.id}">×</button></div>`);document.getElementById("karateCount").textContent=data.karate.length+" sessions";}
-function renderWater(){const n=data.water.count;document.getElementById("waterNumber").textContent=n;document.getElementById("waterBig").textContent=n;document.getElementById("waterFill").style.height=Math.min(n*12,100)+"%";document.getElementById("statWater").innerHTML=n+' <em>glasses</em>';document.getElementById("waterMessage").textContent=n===0?"Start by logging a drink when you have one.":"Your hydration log has been updated.";}
-document.getElementById("addWater").onclick=()=>{data.water.count++;save();};document.getElementById("removeWater").onclick=()=>{data.water.count=Math.max(0,data.water.count-1);save();};document.getElementById("resetWater").onclick=()=>{data.water.count=0;save();};
-document.querySelectorAll("[data-check]").forEach(c=>{c.checked=!!data.checks[c.dataset.check];c.addEventListener("change",()=>{data.checks[c.dataset.check]=c.checked;save();});});
-function renderChecks(){document.querySelectorAll("[data-check]").forEach(c=>c.checked=!!data.checks[c.dataset.check]);let n=Object.values(data.checks).filter(v=>v===true).length;document.getElementById("checkCount").textContent=n+" / 3 done";}
-function renderChart(){const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);return d;});const vals=days.map(d=>data.workouts.filter(w=>w.date===d.toISOString().slice(0,10)).length);let max=Math.max(1,...vals);document.getElementById("weeklyChart").innerHTML=days.map((d,i)=>`<div class="chart-col"><div class="chart-bar" style="height:${Math.max(4,vals[i]/max*100)}%"></div><small>${d.toLocaleDateString(undefined,{weekday:"short"})}</small></div>`).join("");}
-function renderAll(){renderLists();renderWater();renderChecks();renderChart();document.getElementById("statWorkouts").textContent=data.workouts.length;document.getElementById("statKarate").textContent=data.karate.length;let done=data.plan.completed.filter(x=>x<=data.plan.days).length;document.getElementById("statPlan").textContent=Math.round(done/data.plan.days*100)+"%";document.getElementById("statPlanLabel").textContent=data.plan.days+"-day plan";document.getElementById("planProgress").style.width=(done/data.plan.days*100)+"%";document.getElementById("planProgressText").textContent=done+" / "+data.plan.days+" completed";}
-const meals=[
-{breakfast:["Oats with milk, banana and nuts","Vegetable poha with yoghurt","Idli with sambar and fruit"],lunch:["Rice, dal, vegetables and curd","Chapati, chana masala and salad","Rice, egg curry and vegetables"],snack:["Fruit with yoghurt","Roasted chana and fruit","Peanut chikki and milk"],dinner:["Chapati, paneer/tofu and vegetables","Vegetable khichdi with curd","Rice, fish or bean curry and vegetables"]},
-{breakfast:["Besan chilla with curd","Dosa with sambar","Wholegrain toast, egg or paneer and fruit"],lunch:["Rajma rice with salad","Chapati, mixed dal and vegetables","Rice, chicken or chickpea curry and vegetables"],snack:["Banana and handful of nuts","Corn chaat","Milk or fortified soy drink"],dinner:["Vegetable pulao with raita","Chapati, egg bhurji or tofu bhurji","Dal, rice and seasonal vegetables"]},
-{breakfast:["Ragi porridge with milk and fruit","Upma with peanuts","Idli, sambar and fruit"],lunch:["Chapati, dal, greens and curd","Rice, sambar and vegetable poriyal","Rice, fish or lentil curry and vegetables"],snack:["Fruit and roasted makhana","Yoghurt with fruit","Sprouts chaat"],dinner:["Paneer/tofu wrap and salad","Chapati, mixed bean curry","Vegetable dalia with curd"]},
-{breakfast:["Vegetable omelette or tofu scramble with toast","Pesarattu with chutney","Oats, milk and fruit"],lunch:["Chole, rice and cucumber","Chapati, dal and vegetables","Rice, chicken or soy curry and vegetables"],snack:["Seasonal fruit and nuts","Buttermilk and roasted chana","Peanut butter toast"],dinner:["Vegetable dosa and sambar","Chapati, paneer and greens","Khichdi, curd and vegetables"]},
-{breakfast:["Poha with peas and peanuts","Curd bowl with fruit and oats","Egg or paneer sandwich"],lunch:["Sambar rice and vegetable side","Chapati, rajma and salad","Rice, egg curry and greens"],snack:["Milk and banana","Sprouts or chana chaat","Fruit and yoghurt"],dinner:["Dal, chapati and vegetables","Tofu/paneer rice bowl","Fish or bean curry with rice and vegetables"]},
-{breakfast:["Rava idli and sambar","Wholegrain toast, nut butter and fruit","Vegetable paratha with curd"],lunch:["Vegetable biryani with raita","Rice, dal and greens","Chapati, chicken or chickpea curry"],snack:["Makhana and fruit","Yoghurt and nuts","Corn and bean chaat"],dinner:["Chapati, mixed vegetables and dal","Egg/tofu fried rice with vegetables","Vegetable soup, toast and paneer"]},
-{breakfast:["Pongal with sambar","Oats, milk and fruit","Moong dal chilla"],lunch:["Rice, dal, vegetables and curd","Chapati, paneer and salad","Rice, fish or lentil curry"],snack:["Fruit and nuts","Roasted chana","Milk or soy drink with banana"],dinner:["Vegetable khichdi and curd","Chapati, egg curry or bean curry","Dosa, sambar and vegetable side"]}
+const professionalMeals = [
+  // BREAKFAST
+  {id:1,meal:"breakfast",name:"Boiled Eggs & Whole Wheat Toast",type:"nonveg",icon:"🍳",description:"Eggs, whole wheat toast and fresh fruit.",cal:350,protein:22,carbs:35,fat:13},
+  {id:2,meal:"breakfast",name:"Overnight Oats with Nuts",type:"veg",icon:"🥣",description:"Oats, milk, almonds and seasonal fruit.",cal:380,protein:15,carbs:52,fat:12},
+  {id:3,meal:"breakfast",name:"Paneer Sandwich",type:"veg",icon:"🥪",description:"Whole wheat bread with paneer and vegetables.",cal:390,protein:21,carbs:42,fat:15},
+  {id:4,meal:"breakfast",name:"Greek Yogurt Fruit Bowl",type:"veg",icon:"🍓",description:"Greek yogurt, fruit and mixed seeds.",cal:280,protein:18,carbs:35,fat:8},
+  {id:5,meal:"breakfast",name:"Vegetable Omelette",type:"nonveg",icon:"🍳",description:"Egg omelette with vegetables and toast.",cal:320,protein:22,carbs:24,fat:14},
+
+  // MID-MORNING
+  {id:6,meal:"midmorning",name:"Mixed Nuts & Seasonal Fruit",type:"veg",icon:"🥜",description:"Almonds, walnuts and fresh fruit.",cal:220,protein:6,carbs:25,fat:12},
+  {id:7,meal:"midmorning",name:"Greek Yogurt",type:"veg",icon:"🥛",description:"Plain yogurt with a fruit topping.",cal:150,protein:15,carbs:16,fat:3},
+  {id:8,meal:"midmorning",name:"Boiled Eggs",type:"nonveg",icon:"🥚",description:"Boiled eggs with fresh fruit.",cal:180,protein:13,carbs:15,fat:7},
+
+  // LUNCH
+  {id:9,meal:"lunch",name:"Grilled Chicken & Brown Rice",type:"nonveg",icon:"🍗",description:"Grilled chicken, brown rice and vegetables.",cal:520,protein:42,carbs:55,fat:12},
+  {id:10,meal:"lunch",name:"Paneer Curry & Whole Wheat Roti",type:"veg",icon:"🍛",description:"Paneer curry with roti and salad.",cal:490,protein:23,carbs:48,fat:20},
+  {id:11,meal:"lunch",name:"Dal, Rice & Curd",type:"veg",icon:"🥗",description:"Lentils, rice, curd and vegetable salad.",cal:450,protein:19,carbs:65,fat:10},
+  {id:12,meal:"lunch",name:"Fish Curry & Rice",type:"nonveg",icon:"🐟",description:"Fish curry, rice and steamed vegetables.",cal:480,protein:35,carbs:50,fat:13},
+  {id:13,meal:"lunch",name:"Chickpea & Quinoa Bowl",type:"veg",icon:"🥙",description:"Chickpeas, quinoa and fresh vegetables.",cal:460,protein:19,carbs:62,fat:13},
+
+  // PRE-WORKOUT
+  {id:14,meal:"preworkout",name:"Banana & Peanut Butter",type:"veg",icon:"🍌",description:"Banana with peanut butter.",cal:250,protein:7,carbs:35,fat:11},
+  {id:15,meal:"preworkout",name:"Whole Wheat Peanut Sandwich",type:"veg",icon:"🥪",description:"Whole wheat bread with peanut butter.",cal:290,protein:11,carbs:35,fat:13},
+  {id:16,meal:"preworkout",name:"Boiled Eggs & Fruit",type:"nonveg",icon:"🥚",description:"Boiled eggs with a seasonal fruit.",cal:200,protein:13,carbs:18,fat:8},
+
+  // DINNER
+  {id:17,meal:"dinner",name:"Grilled Fish & Sweet Potato",type:"nonveg",icon:"🐟",description:"Grilled fish, sweet potato and vegetables.",cal:430,protein:35,carbs:40,fat:12},
+  {id:18,meal:"dinner",name:"Tofu Vegetable Bowl",type:"veg",icon:"🥗",description:"Tofu, mixed vegetables and quinoa.",cal:400,protein:23,carbs:42,fat:14},
+  {id:19,meal:"dinner",name:"Chicken & Vegetable Plate",type:"nonveg",icon:"🍗",description:"Chicken, steamed vegetables and roti.",cal:450,protein:38,carbs:40,fat:13},
+  {id:20,meal:"dinner",name:"Paneer Bhurji & Roti",type:"veg",icon:"🍲",description:"Paneer bhurji, whole wheat roti and salad.",cal:440,protein:24,carbs:42,fat:17},
+  {id:21,meal:"dinner",name:"Lentil & Vegetable Khichdi",type:"veg",icon:"🥣",description:"Rice, lentils and vegetables.",cal:390,protein:16,carbs:60,fat:9}
 ];
-function showMeals(){let day=+document.getElementById("mealDay").value-1,pref=document.getElementById("foodPreference").value;let types=[["BREAKFAST","☀","breakfast"],["LUNCH","☼","lunch"],["SNACK","◌","snack"],["DINNER","☾","dinner"]];document.getElementById("mealGrid").innerHTML=types.map(([label,icon,key],i)=>{let options=meals[day][key];let item=options[(day+i)%options.length];if(pref==="veg"&&(/egg|chicken|fish/i.test(item)))item=options.find(x=>!/egg|chicken|fish/i.test(x))||"Dal, grains and seasonal vegetables";return `<article class="meal-card" style="animation-delay:${i*.08}s"><div class="meal-icon">${icon}</div><small>${label}</small><h3>${item}</h3><p>Include a mix of energy foods, protein-rich foods and colourful produce.</p></article>`;}).join("");}
-document.getElementById("generateMeals").onclick=showMeals;document.getElementById("foodPreference").onchange=showMeals;document.getElementById("mealDay").onchange=showMeals;showMeals();
-document.getElementById("bmiForm").addEventListener("submit",e=>{e.preventDefault();let h=+e.target.elements.height.value/100,w=+e.target.elements.weight.value;if(h<=0||w<=0)return;let bmi=w/(h*h);document.getElementById("bmiValue").textContent=bmi.toFixed(1);document.getElementById("bmiHeading").textContent="Calculation complete";document.getElementById("bmiText").textContent="BMI = weight ÷ height². If you are under 18, this number should not be interpreted using adult categories. A healthcare professional can interpret growth-chart context.";});
-const templates={7:[["Movement","Easy full-body movement","Start gently and focus on comfortable movement.",["5–8 min comfortable warm-up","10–15 min walk or easy movement","Gentle cool-down"],"Keep the effort comfortable."],["Karate","Technique fundamentals","Focus on quality rather than speed.",["Practice basic stances with instructor guidance","Review one familiar kata section","Cool down"],"Stop if technique becomes uncomfortable."],["Recovery","Mobility and rest","Give your body time to recover.",["Gentle mobility","Easy walk if you feel like it","Relaxing breathing"],"Rest is productive training."],["Movement","Balance and coordination","Move smoothly and safely.",["Warm up","Balance drills near support","Easy coordination patterns"],"Choose a stable surface."],["Karate","Kata focus","Work on posture, rhythm and precision.",["Warm up","Practice a familiar kata at a controlled pace","Ask coach for one correction"],"Follow your dojo's syllabus."],["Movement","Enjoyable activity","Choose movement you enjoy.",["Walk, cycle or play a sport","Gentle stretching"],"Keep it fun, not a test."],["Recovery","Rest and reflect","Review the week and recover.",["Rest or gentle mobility","Reflect on one skill you improved","Plan next week's schedule"],"Take a full rest day if needed."]]};
-function dayTemplate(day,total){let base=templates[7][(day-1)%7];if((day-1)%7===6)return base;let b=base.slice();if(total>=15&&day>7)b[1]=b[1].replace("fundamentals","practice").replace("Easy full-body movement","Steady movement");if(total===30&&day>14)b[2]="Build consistency with relaxed, controlled practice.";return b;}
-let currentDay=Math.min(data.plan.current||1,data.plan.days);
-function renderPlan(){let total=data.plan.days;document.getElementById("planEyebrow").textContent=total+"-DAY TRAINING JOURNEY";document.getElementById("planTitle").textContent=total===7?"Build a steady routine":total===15?"Develop consistent habits":"Build a balanced monthly routine";document.getElementById("dayLabel").textContent=`Day ${currentDay} of ${total}`;let t=dayTemplate(currentDay,total),done=data.plan.completed.includes(currentDay);document.getElementById("dayNumber").textContent=String(currentDay).padStart(2,"0");document.getElementById("dayType").textContent=t[0].toUpperCase();document.getElementById("dayName").textContent=t[1];document.getElementById("dayDescription").textContent=t[2];document.getElementById("dayTasks").innerHTML=t[3].map(x=>`<li>${x}</li>`).join("");document.getElementById("dayTip").textContent=t[4];document.getElementById("completeDay").textContent=done?"Completed ✓":"Mark day complete";document.getElementById("completeDay").disabled=done;document.getElementById("prevDay").disabled=currentDay===1;document.getElementById("nextDay").disabled=currentDay===total;document.getElementById("dayDots").innerHTML=Array.from({length:total},(_,i)=>`<button class="day-dot ${i+1===currentDay?"current":""} ${data.plan.completed.includes(i+1)?"done":""}" data-day="${i+1}" title="Day ${i+1}"></button>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{currentDay=+b.dataset.day;data.plan.current=currentDay;save();});renderAll();}
-document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-days]").forEach(x=>x.classList.toggle("active",x===b));data.plan={days:+b.dataset.days,completed:[],current:1};currentDay=1;save();renderPlan();toast(b.dataset.days+"-day plan selected.");}));
-document.getElementById("prevDay").onclick=()=>{currentDay=Math.max(1,currentDay-1);data.plan.current=currentDay;save();renderPlan();};document.getElementById("nextDay").onclick=()=>{currentDay=Math.min(data.plan.days,currentDay+1);data.plan.current=currentDay;save();renderPlan();};document.getElementById("completeDay").onclick=()=>{if(!data.plan.completed.includes(currentDay))data.plan.completed.push(currentDay);if(currentDay<data.plan.days)currentDay++;data.plan.current=currentDay;save();renderPlan();toast("Day progress saved.");};
-function syncPlanButtons(){document.querySelectorAll("[data-days]").forEach(b=>b.classList.toggle("active",+b.dataset.days===data.plan.days));}
-const videos=[["Warm-up basics","Prepare joints and muscles before activity.","🔥","warm up exercise beginner"],["Gentle mobility","Comfortable range-of-motion movements.","🧘","beginner full body mobility routine"],["Bodyweight squat","Learn a controlled squat pattern.","◉","bodyweight squat technique beginner"],["Push-up progression","Choose an appropriate supported variation.","💪","wall push up beginner tutorial"],["Karate stance basics","Review stable stance fundamentals with a coach.","🥋","Shotokan karate basic stances tutorial"],["Kata practice tips","Focus on rhythm, posture and precision.","🎯","Shotokan kata training basics"],["Cool-down stretches","Finish activity with gentle recovery movements.","🌿","gentle cool down stretches beginner"]];
-function renderVideos(q=""){let filtered=videos.filter(v=>v.join(" ").toLowerCase().includes(q.toLowerCase()));document.getElementById("videoGrid").innerHTML=filtered.length?filtered.map(v=>`<article class="video-card"><div class="video-thumb">${v[2]}</div><h3>${v[0]}</h3><p>${v[1]}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[3])}">Find videos ↗</a></article>`).join(""):'<p class="empty-state">No matching videos. Try another search.</p>';}
-document.getElementById("videoSearch").addEventListener("input",e=>renderVideos(e.target.value));renderVideos();
-document.getElementById("reminderForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);data.reminders.push({id:Date.now(),title:f.get("title"),time:f.get("time"),repeat:f.get("repeat"),lastNotified:""});e.target.reset();save();toast("Reminder added.");});
-document.getElementById("notifyPermission").onclick=async()=>{if(!("Notification"in window)){document.getElementById("notificationStatus").textContent="This browser does not support notifications.";return;}let p=await Notification.requestPermission();document.getElementById("notificationStatus").textContent="Notification permission: "+p;};
-function checkReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;let now=new Date(),time=now.toTimeString().slice(0,5),day=now.getDay();data.reminders.forEach(r=>{let eligible=r.repeat==="Every day"||(r.repeat==="Weekdays"&&day>0&&day<6)||(r.repeat==="Weekends"&&(day===0||day===6));let stamp=today()+" "+time;if(eligible&&r.time===time&&r.lastNotified!==stamp){new Notification("FitTrack reminder",{body:r.title});r.lastNotified=stamp;localStorage.setItem(KEY,JSON.stringify(data));}});}
-setInterval(checkReminders,30000);
-document.getElementById("profileForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);data.profile={name:f.get("name"),focus:f.get("focus"),about:f.get("about")};save();toast("Profile saved on this device.");});
-function loadProfile(){let f=document.getElementById("profileForm");f.elements.name.value=data.profile.name||"";f.elements.focus.value=data.profile.focus||"General fitness";f.elements.about.value=data.profile.about||"";document.getElementById("avatarBtn").textContent=(data.profile.name||"FT").slice(0,2).toUpperCase();}
-document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="fittrack-backup.json";a.click();URL.revokeObjectURL(url);};
-document.getElementById("clearData").onclick=()=>{if(confirm("Clear all FitTrack information stored in this browser? This cannot be undone unless you exported a backup.")){localStorage.removeItem(KEY);data=defaultData();currentDay=1;loadProfile();renderAll();renderPlan();toast("Local data cleared.");}};
-loadProfile();syncPlanButtons();renderPlan();renderAll();
+
+const mealNames = {
+  breakfast:"Breakfast",
+  midmorning:"Mid-morning",
+  lunch:"Lunch",
+  preworkout:"Pre-workout",
+  dinner:"Dinner"
+};
+
+let chosenDietMeals = [];
+
+const mealGridElement = document.getElementById("professionalMealGrid");
+const preferenceElement = document.getElementById("foodPreference");
+const categoryElement = document.getElementById("mealCategory");
+const scheduleElement = document.getElementById("dailyMealSchedule");
+
+// RESTORE SAVED MEALS
+function restoreDiet() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("fittrackDiet") || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+      const validIds = new Set(professionalMeals.map(m => m.id));
+
+      chosenDietMeals = saved
+        .filter(item => validIds.has(item.id))
+        .map(item => professionalMeals.find(m => m.id === item.id));
+    }
+  } catch (error) {
+    chosenDietMeals = [];
+  }
+}
+
+// DISPLAY MEALS
+function renderProfessionalMeals() {
+  const preference = preferenceElement.value;
+  const category = categoryElement.value;
+
+  const filtered = professionalMeals.filter(meal => {
+    const foodMatch =
+      preference === "all" || meal.type === preference;
+
+    const categoryMatch =
+      category === "all" || meal.meal === category;
+
+    return foodMatch && categoryMatch;
+  });
+
+  document.getElementById("dishCount").textContent = filtered.length;
+
+  mealGridElement.innerHTML = filtered.map(meal => {
+    const selected = chosenDietMeals.some(m => m.id === meal.id);
+
+    return `
+      <article class="professional-meal-card">
+
+        <div class="meal-card-top">
+          <span class="meal-card-icon">${meal.icon}</span>
+          <span class="meal-type-label">
+            ${meal.type === "veg" ? "VEGETARIAN" : "NON-VEG"}
+          </span>
+        </div>
+
+        <h3>${meal.name}</h3>
+        <p>${meal.description}</p>
+
+        <div class="meal-nutrition">
+          <span>Calories<strong>${meal.cal} kcal</strong></span>
+          <span>Protein<strong>${meal.protein} g</strong></span>
+          <span>Carbs<strong>${meal.carbs} g</strong></span>
+          <span>Fat<strong>${meal.fat} g</strong></span>
+        </div>
+
+        <button class="meal-select-btn ${selected ? "selected" : ""}"
+          data-meal-id="${meal.id}">
+          ${selected ? "✓ Selected" : "+ Add to meal plan"}
+        </button>
+
+      </article>
+    `;
+  }).join("") || '<p class="diet-empty">No dishes found.</p>';
+
+  updateDietSummary();
+}
+
+// ADD OR REMOVE MEALS
+function toggleDietMeal(id) {
+  const meal = professionalMeals.find(m => m.id === id);
+  if (!meal) return;
+
+  const index = chosenDietMeals.findIndex(m => m.id === id);
+
+  if (index >= 0) {
+    chosenDietMeals.splice(index, 1);
+  } else {
+    chosenDietMeals.push(meal);
+  }
+
+  renderProfessionalMeals();
+  renderDietSchedule();
+}
+
+// NUTRITION SUMMARY
+function updateDietSummary() {
+  const totalCalories = chosenDietMeals.reduce(
+    (sum, meal) => sum + meal.cal, 0
+  );
+
+  const totalProtein = chosenDietMeals.reduce(
+    (sum, meal) => sum + meal.protein, 0
+  );
+
+  document.getElementById("selectedCount").textContent =
+    chosenDietMeals.length;
+
+  document.getElementById("selectedMealLabel").textContent =
+    `${chosenDietMeals.length} dishes`;
+
+  document.getElementById("totalDietCalories").textContent =
+    `${totalCalories} kcal`;
+
+  document.getElementById("totalDietProtein").textContent =
+    `${totalProtein} g`;
+}
+
+// DAILY MEAL SCHEDULE
+function renderDietSchedule() {
+  if (!chosenDietMeals.length) {
+    scheduleElement.innerHTML = `
+      <p class="diet-empty">
+        Select dishes to create your daily meal schedule.
+      </p>
+    `;
+
+    updateDietSummary();
+    return;
+  }
+
+  scheduleElement.innerHTML = Object.entries(mealNames).map(
+    ([key, label]) => {
+
+      const items = chosenDietMeals.filter(
+        meal => meal.meal === key
+      );
+
+      if (!items.length) return "";
+
+      return `
+        <div class="meal-schedule-group">
+          <h4>${label}</h4>
+
+          ${items.map(item => `
+            <div class="meal-schedule-item">
+              <span>${item.icon} ${item.name}</span>
+              <button data-remove-id="${item.id}">Remove</button>
+            </div>
+          `).join("")}
+
+        </div>
+      `;
+    }
+  ).join("");
+
+  updateDietSummary();
+}
+
+// MEAL CARD EVENTS
+mealGridElement.addEventListener("click", event => {
+  const button = event.target.closest("[data-meal-id]");
+  if (!button) return;
+
+  toggleDietMeal(Number(button.dataset.mealId));
+});
+
+// REMOVE MEAL EVENTS
+scheduleElement.addEventListener("click", event => {
+  const button = event.target.closest("[data-remove-id]");
+  if (!button) return;
+
+  toggleDietMeal(Number(button.dataset.removeId));
+});
+
+// FILTER EVENTS
+preferenceElement.addEventListener(
+  "change", renderProfessionalMeals
+);
+
+categoryElement.addEventListener(
+  "change", renderProfessionalMeals
+);
+
+// SAVE MEAL PLAN
+document.getElementById("saveDiet").addEventListener("click", () => {
+  try {
+    localStorage.setItem(
+      "fittrackDiet",
+      JSON.stringify(chosenDietMeals)
+    );
+
+    toast("Your meal plan has been saved successfully.");
+  } catch (error) {
+    toast("Unable to save your meal plan.");
+  }
+});
+
+// CLEAR MEAL PLAN
+document.getElementById("clearDiet").addEventListener("click", () => {
+  if (!confirm("Clear all selected dishes?")) return;
+
+  chosenDietMeals = [];
+
+  localStorage.removeItem("fittrackDiet");
+
+  renderProfessionalMeals();
+  renderDietSchedule();
+
+  toast("Meal plan cleared.");
+});
+
+// INITIALIZE DIET PLANNER
+function initializeDietPlanner() {
+  restoreDiet();
+  renderProfessionalMeals();
+  renderDietSchedule();
+}
+
+initializeDietPlanner();
