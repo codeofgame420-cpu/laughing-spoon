@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://codeofgame420-cpu.github.io/laughing-spoon/sitemap.xml
