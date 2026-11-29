@@ -286,5 +286,26 @@ if (menuBtn && sidebar) {
       sidebar.classList.remove("open");
       menuBtn.textContent = "☰";
     });
+  });// FITTRACK MOBILE MENU FIX
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.getElementById("sidebar");
+
+  if (!menuBtn || !sidebar) return;
+
+  menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+
+    menuBtn.textContent =
+      sidebar.classList.contains("open") ? "✕" : "☰";
   });
+
+  sidebar.querySelectorAll(".nav-link").forEach(button => {
+    button.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      menuBtn.textContent = "☰";
+    });
+  });
+});
 }
