@@ -266,60 +266,53 @@ initializeDietPlanner();
     // Redirect to main page once logged in
     
 
-// ==========================================
-// FITTRACK - MOBILE MENU FIX
-// ==========================================
+/* ==========================================
+   FITTRACK - MOBILE MENU
+========================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeMobileMenu() {
 
   const menuBtn = document.getElementById("menuBtn");
   const sidebar = document.getElementById("sidebar");
 
   if (!menuBtn || !sidebar) return;
 
-  // Open and close menu
-  menuBtn.addEventListener("click", () => {
+  // Toggle menu
+  menuBtn.addEventListener("click", function () {
 
-    sidebar.classList.toggle("open");
+    const isOpen = sidebar.classList.toggle("open");
 
-    menuBtn.textContent =
-      sidebar.classList.contains("open") ? "✕" : "☰";
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
 
   });
 
   // Close menu after selecting a page
   sidebar.querySelectorAll(".nav-link").forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
 
       sidebar.classList.remove("open");
+
       menuBtn.textContent = "☰";
+
+      menuBtn.setAttribute("aria-expanded", "false");
 
     });
 
   });
 
-});
-// FITTRACK MOBILE MENU FIX
-
-document.addEventListener("DOMContentLoaded", () => {
-  const menuBtn = document.getElementById("menuBtn");
-  const sidebar = document.getElementById("sidebar");
-
-  if (!menuBtn || !sidebar) return;
-
-  menuBtn.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-
-    menuBtn.textContent =
-      sidebar.classList.contains("open") ? "✕" : "☰";
-  });
-
-  sidebar.querySelectorAll(".nav-link").forEach(button => {
-    button.addEventListener("click", () => {
-      sidebar.classList.remove("open");
-      menuBtn.textContent = "☰";
-    });
-  });
-});
 }
+
+// Initialize menu
+if (document.readyState === "loading") {
+
+  document.addEventListener("DOMContentLoaded", initializeMobileMenu);
+
+} else {
+
+  initializeMobileMenu();
+
+}
+
