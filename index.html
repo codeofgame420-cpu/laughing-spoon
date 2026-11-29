@@ -20,8 +20,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title"
     content="FitTrack - Fitness & Karate">
-  <meta property="og:description"
-    content="Track workouts, nutrition, hydration and karate practice with FitTrack.">
+  <meta property="og:url"
+    content="https://codeofgame420-cpu.github.io/laughing-spoon/">
   <meta property="og:url
     content="https://codeofgame420-cpu.github.io/laughing-spoon/">
 
@@ -264,8 +264,17 @@
     appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+  onAuthStateChanged(auth, (user) => {
+  if (user) {
+    userEmail.textContent = user.email;
+    loginBtn.style.display = "none";
+    logoutBtn.style.display = "inline-block";
+  } else {
+    userEmail.textContent = "";
+    loginBtn.style.display = "inline-block";
+    logoutBtn.style.display = "none";
+  }
+});
 
   const userEmail = document.getElementById("user-email");
   const loginBtn = document.getElementById("nav-login-btn");
