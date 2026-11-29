@@ -1,45 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FITTRACK - Login</title>
+
   <style>
-    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #121212; color: #fff; margin: 0; }
-    .card { background: #1e1e1e; padding: 2rem; border-radius: 10px; width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-    input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: 1px solid #333; background: #2a2a2a; color: #fff; box-sizing: border-box; }
-    button { width: 100%; padding: 10px; margin-top: 10px; border: none; border-radius: 5px; background: #ff7043; color: white; font-weight: bold; cursor: pointer; }
-    button.secondary { background: #333; }
-    #status { margin-top: 12px; font-size: 0.9rem; color: #ffb74d; text-align: center; }
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #121212;
+      color: white;
+      margin: 0;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #333;
+      background: #2a2a2a;
+      color: white;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #ff7043;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #333;
+    }
+
+    #status {
+      margin-top: 12px;
+      color: #ffb74d;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
+
 <body>
 
   <div class="card">
     <h2>FITTRACK Login</h2>
-    <input type="email" id="email" placeholder="Email" required />
-    <input type="password" id="password" placeholder="Password (min 6 chars)" required />
+
+    <input type="email" id="email" placeholder="Email" required>
+
+    <input type="password" id="password"
+      placeholder="Password (min 6 chars)" required>
+
     <button id="loginBtn">Log In</button>
     <button id="signupBtn" class="secondary">Create Account</button>
-    <button id="logoutBtn" class="secondary" style="display:none;">Log Out</button>
+
     <p id="status"></p>
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { 
-      getAuth, 
-      createUserWithEmailAndPassword, 
-      signInWithEmailAndPassword, 
-      signOut, 
-      onAuthStateChanged 
-    } from "https://gstatic.com";
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
-      authDomain: "fittrack-3d4b3.firebaseapp.com",
-      projectId: "fittrack-3d4b3",
-      storageBucket: "fittrack-3d4b3.firebasestorage.app",
+      authDomain: "fittrack-3d4b.firebaseapp.com",
+      projectId: "fittrack-3d4b",
+      storageBucket: "fittrack-3d4b.firebasestorage.app",
       messagingSenderId: "131172220660",
       appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
     };
@@ -47,50 +99,48 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const statusText = document.getElementById("status");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const status = document.getElementById("status");
+
     const loginBtn = document.getElementById("loginBtn");
     const signupBtn = document.getElementById("signupBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
 
-    // Sign Up
-    signupBtn.addEventListener("click", async () => {
-      try {
-        await createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value);
-        statusText.textContent = "Account created and logged in!";
-      } catch (error) {
-        statusText.textContent = error.message;
-      }
-    });
-
-    // Log In
     loginBtn.addEventListener("click", async () => {
       try {
-        await signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value);
-        statusText.textContent = "Logged in successfully!";
+        status.textContent = "Logging in...";
+
+        await signInWithEmailAndPassword(
+          auth,
+          email.value.trim(),
+          password.value
+        );
+
+        status.textContent = "Login successful!";
+
+        window.location.href = "index.html";
+
       } catch (error) {
-        statusText.textContent = error.message;
+        status.textContent = error.message;
       }
     });
 
-    // Log Out
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-      statusText.textContent = "Logged out.";
-    });
+    signupBtn.addEventListener("click", async () => {
+      try {
+        status.textContent = "Creating account...";
 
-    // Track Login State
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        statusText.textContent = `Signed in as: ${user.email}`;
-        logoutBtn.style.display = "block";
-        loginBtn.style.display = "none";
-        signupBtn.style.display = "none";
-      } else {
-        logoutBtn.style.display = "none";
-        loginBtn.style.display = "block";
-        signupBtn.style.display = "block";
+        await createUserWithEmailAndPassword(
+          auth,
+          email.value.trim(),
+          password.value
+        );
+
+        status.textContent = "Account created successfully!";
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+        status.textContent = error.message;
       }
     });
   </script>
