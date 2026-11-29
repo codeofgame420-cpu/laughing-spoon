@@ -264,12 +264,27 @@ function initializeDietPlanner() {
 
 initializeDietPlanner();
     // Redirect to main page once logged in
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        statusText.textContent = `Signed in as ${user.email}. Redirecting...`;
-        setTimeout(() => {
-          window.location.href = "index.html";
-        }, 1000);
-      }
-    });
+    
+// ==========================================
+// FITTRACK - MOBILE MENU
+// ==========================================
 
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+
+if (menuBtn && sidebar) {
+  menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+
+    menuBtn.textContent =
+      sidebar.classList.contains("open") ? "✕" : "☰";
+  });
+
+  // Close menu after selecting a navigation item
+  sidebar.querySelectorAll(".nav-link").forEach(button => {
+    button.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      menuBtn.textContent = "☰";
+    });
+  });
+}
