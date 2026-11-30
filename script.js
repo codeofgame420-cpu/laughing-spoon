@@ -512,24 +512,4 @@ function ftUpdateWater() {
   localStorage.setItem(ftWaterKey, ftWaterAmount);
 }
 
-document.addEventListener("click", function(event) {
-  if (event.target.closest("#addWater")) {
-    ftWaterAmount += ftWaterStep;
-    ftUpdateWater();
-  }
 
-  if (event.target.closest("#removeWater")) {
-    ftWaterAmount = Math.max(
-      0,
-      ftWaterAmount - ftWaterStep
-    );
-    ftUpdateWater();
-  }
-
-  if (event.target.closest("#resetWater")) {
-    ftWaterAmount = 0;
-    ftUpdateWater();
-  }
-});
-
-ftUpdateWater();
