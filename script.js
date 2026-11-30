@@ -404,3 +404,73 @@ document.addEventListener("click", function (event) {
   window.scrollTo(0, 0);
 
 });
+
+// ======================================
+// FITTRACK - KARATE TRAINING FIX
+// ======================================
+
+const ftKarateKey = "fittrack_karateSessions";
+
+let ftKarateSessions = JSON.parse(
+  localStorage.getItem(ftKarateKey) || "[]"
+);
+
+function ftRenderKarate() {
+  const list = document.getElementById("karateList");
+  const count = document.getElementById("karateCount");
+
+  if (!list || !count) return;
+
+  count.textContent = ftKarateSessions.length;
+
+  list.innerHTML = "";
+
+  if (ftKarateSessions.length === 0) {
+    list.textContent = "No karate sessions logged yet.";
+    return;
+  }
+
+  ftKarateSessions.slice().reverse().forEach(session => {
+    const item = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.textContent = session.type;
+
+    const date = document.createElement("p");
+    date.textContent = session.date;
+
+    item.appendChild(title);
+    item.appendChild(date);
+
+    list.appendChild(item);
+  });
+
+  const dashboardKarate = document.getElementById("statKarate");
+
+  if (dashboardKarate) {
+    dashboardKarate.textContent = ftKarateSessions.length;
+  }
+}
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-karate]");
+
+  if (!button) return;
+
+  const type = button.getAttribute("data-karate");
+
+  ftKarateSessions.push({
+    type: type,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem(
+    ftKarateKey,
+    JSON.stringify(ftKarateSessions)
+  );
+
+  ftRenderKarate();
+});
+
+ftRenderKarate();
+
