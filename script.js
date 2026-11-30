@@ -512,4 +512,41 @@ function ftUpdateWater() {
   localStorage.setItem(ftWaterKey, ftWaterAmount);
 }
 
+/* =================================
+   FITTRACK - BMI CALCULATOR FIX
+================================= */
+
+const ftBmiForm = document.getElementById("bmiForm");
+
+if (ftBmiForm) {
+  ftBmiForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const height = Number(
+      ftBmiForm.querySelector('[name="height"]').value
+    );
+
+    const weight = Number(
+      ftBmiForm.querySelector('[name="weight"]').value
+    );
+
+    if (height <= 0 || weight <= 0 || !height || !weight) {
+      alert("Please enter valid height and weight.");
+      return;
+    }
+
+    const heightInMeters = height / 100;
+    const bmi = weight / (heightInMeters * heightInMeters);
+
+    document.getElementById("bmiValue").textContent =
+      bmi.toFixed(1);
+
+    document.getElementById("bmiHeading").textContent =
+      "BMI calculated";
+
+    document.getElementById("bmiText").textContent =
+      "BMI is a screening measure. For teenagers, interpretation depends on age and sex-specific growth charts.";
+  });
+}
+
 
