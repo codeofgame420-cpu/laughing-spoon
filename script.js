@@ -473,3 +473,64 @@ document.addEventListener("click", function(event) {
 });
 
 ftRenderKarate();
+
+/* =================================
+   FITTRACK - WATER INTAKE FIX
+================================= */
+
+const ftWaterKey = "fittrack_waterIntake";
+
+let ftWaterAmount = Number(
+  localStorage.getItem(ftWaterKey) || 0
+);
+
+const ftWaterGoal = 2500;
+const ftWaterStep = 250;
+
+function ftUpdateWater() {
+  const fill = document.getElementById("waterFill");
+  const big = document.getElementById("waterBig");
+  const number = document.getElementById("waterNumber");
+  const message = document.getElementById("waterMessage");
+
+  if (!fill || !big || !number || !message) return;
+
+  const percentage = Math.min(
+    (ftWaterAmount / ftWaterGoal) * 100,
+    100
+  );
+
+  fill.style.height = percentage + "%";
+  big.textContent = ftWaterAmount + " ml";
+  number.textContent = Math.round(percentage) + "%";
+
+  message.textContent =
+    ftWaterAmount >= ftWaterGoal
+      ? "Daily water target reached!"
+      : "Keep your hydration steady.";
+
+  localStorage.setItem(ftWaterKey, ftWaterAmount);
+}
+
+document.addEventListener("click", function(event) {
+  if (event.target.closest("#addWater")) {
+    ftWaterAmount += ftWaterStep;
+    ftUpdateWater();
+  }
+
+  if (event.target.closest("#removeWater")) {
+    ftWaterAmount = Math.max(
+      0,
+      ftWaterAmount - ftWaterStep
+    );
+    ftUpdateWater();
+  }
+
+  if (event.target.closest("#resetWater")) {
+    ftWaterAmount = 0;
+    ftUpdateWater();
+  }
+});
+
+ftUpdateWater();
+
