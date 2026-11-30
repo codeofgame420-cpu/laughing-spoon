@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0f19">
@@ -14,24 +12,18 @@
 
   <meta name="robots" content="index, follow">
 
-  <link rel="canonical"
-    href="https://codeofgame420-cpu.github.io/laughing-spoon/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title"
-    content="FitTrack - Fitness & Karate">
-  <meta property="og:url"
-    content="https://codeofgame420-cpu.github.io/laughing-spoon/">
-
-  <meta name="twitter:card" content="summary">
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <div class="app-shell">
+
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">F</span><span>FitTrack<small>FITNESS & KARATE</small></span></a>
+      <a class="brand" href="#">
+        <span class="brand-mark">F</span>
+        <span>FitTrack<small>FITNESS & KARATE</small></span>
+      </a>
+
       <nav id="nav">
         <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
         <button class="nav-link" data-page="workout">◈ <span>Workout tracker</span></button>
@@ -44,346 +36,694 @@
         <button class="nav-link" data-page="reminders">◷ <span>Reminders</span></button>
         <button class="nav-link" data-page="profile">◎ <span>Profile</span></button>
       </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span> Your progress stays on this device</div>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        Your progress stays on this device
+      </div>
     </aside>
 
     <main class="main">
+
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
-        <div><p class="eyebrow" id="todayLabel">YOUR FITNESS SPACE</p><h1 id="pageTitle">Dashboard</h1></div>
-        <div class="top-actions">
-  <span class="date-chip" id="dateChip"></span>
-  <button class="avatar" id="avatarBtn">FT</button>
 
-  <div id="auth-controls">
-    <span id="user-email"></span>
-    <a href="login.html" id="nav-login-btn">Log In</a>
-    <button id="nav-logout-btn" style="display:none;">Log Out</button>
-  </div>
-</div>
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR FITNESS SPACE</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="top-actions">
+          <span class="date-chip" id="dateChip"></span>
+          <button class="avatar" id="avatarBtn">FT</button>
+
+          <div id="auth-controls">
+            <span id="user-email"></span>
+            <a href="login.html" id="nav-login-btn">Log In</a>
+            <button id="nav-logout-btn" style="display:none;">Log Out</button>
+          </div>
+        </div>
       </header>
 
+      <!-- DASHBOARD -->
       <section class="page active" id="page-dashboard">
+
         <div class="welcome panel">
-          <div><p class="eyebrow">SMALL STEPS. STRONG HABITS.</p><h2>Build your best routine.</h2><p>Track training, food, hydration and karate practice in one place.</p><button class="primary" data-go="plans">Explore training plans <span>→</span></button></div>
-          <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-bolt">FIT<span>+</span></div><div class="float-tag">MOVE WITH PURPOSE</div></div>
+          <div>
+            <p class="eyebrow">SMALL STEPS. STRONG HABITS.</p>
+            <h2>Build your best routine.</h2>
+            <p>Track training, food, hydration and karate practice in one place.</p>
+            <button class="primary" data-go="plans">
+              Explore training plans <span>→</span>
+            </button>
+          </div>
+
+          <div class="welcome-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-bolt">FIT<span>+</span></div>
+            <div class="float-tag">MOVE WITH PURPOSE</div>
+          </div>
         </div>
+
         <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon purple">◈</span><p>Workouts completed</p><strong id="statWorkouts">0</strong><small>This device</small></article>
-          <article class="stat-card"><span class="stat-icon blue">◉</span><p>Water today</p><strong id="statWater">0 <em>glasses</em></strong><small id="waterTargetLabel">Daily hydration log</small></article>
-          <article class="stat-card"><span class="stat-icon orange">🥋</span><p>Karate sessions</p><strong id="statKarate">0</strong><small>Sessions logged</small></article>
-          <article class="stat-card"><span class="stat-icon green">▤</span><p>Plan progress</p><strong id="statPlan">0%</strong><small id="statPlanLabel">Choose a plan to begin</small></article>
+          <article class="stat-card">
+            <span class="stat-icon purple">◈</span>
+            <p>Workouts completed</p>
+            <strong id="statWorkouts">0</strong>
+            <small>This device</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon blue">◉</span>
+            <p>Water today</p>
+            <strong id="statWater">0 <em>glasses</em></strong>
+            <small id="waterTargetLabel">Daily hydration log</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon orange">🥋</span>
+            <p>Karate sessions</p>
+            <strong id="statKarate">0</strong>
+            <small>Sessions logged</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon green">▤</span>
+            <p>Plan progress</p>
+            <strong id="statPlan">0%</strong>
+            <small id="statPlanLabel">Choose a plan to begin</small>
+          </article>
         </div>
+
         <div class="two-col">
-          <article class="panel"><div class="section-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Weekly progress</h3></div><span class="pill">Last 7 days</span></div><div class="chart" id="weeklyChart"></div><div class="chart-legend"><span><i></i> Completed workouts</span></div></article>
-          <article class="panel"><div class="section-head"><div><p class="eyebrow">TODAY'S FOCUS</p><h3>Quick actions</h3></div></div><div class="quick-list">
-            <button data-go="workout"><span class="quick-icon purple">◈</span><span><b>Log a workout</b><small>Record your activity</small></span><strong>→</strong></button>
-            <button data-go="water"><span class="quick-icon blue">◉</span><span><b>Track water</b><small>Update your hydration</small></span><strong>→</strong></button>
-            <button data-go="karate"><span class="quick-icon orange">🥋</span><span><b>Karate practice</b><small>Log kata or kumite practice</small></span><strong>→</strong></button>
-            <button data-go="reminders"><span class="quick-icon green">◷</span><span><b>Set a reminder</b><small>Build a daily routine</small></span><strong>→</strong></button>
-          </div></article>
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h3>Weekly progress</h3>
+              </div>
+              <span class="pill">Last 7 days</span>
+            </div>
+
+            <div class="chart" id="weeklyChart"></div>
+            <div class="chart-legend">
+              <span><i></i> Completed workouts</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">TODAY'S FOCUS</p>
+                <h3>Quick actions</h3>
+              </div>
+            </div>
+
+            <div class="quick-list">
+              <button data-go="workout">
+                <span class="quick-icon purple">◈</span>
+                <span><b>Log a workout</b><small>Record your activity</small></span>
+                <strong>→</strong>
+              </button>
+
+              <button data-go="water">
+                <span class="quick-icon blue">◉</span>
+                <span><b>Track water</b><small>Update your hydration</small></span>
+                <strong>→</strong>
+              </button>
+
+              <button data-go="karate">
+                <span class="quick-icon orange">🥋</span>
+                <span><b>Karate practice</b><small>Log kata or kumite practice</small></span>
+                <strong>→</strong>
+              </button>
+
+              <button data-go="reminders">
+                <span class="quick-icon green">◷</span>
+                <span><b>Set a reminder</b><small>Build a daily routine</small></span>
+                <strong>→</strong>
+              </button>
+            </div>
+          </article>
         </div>
-        <article class="panel"><div class="section-head"><div><p class="eyebrow">KEEP IT CONSISTENT</p><h3>Today's checklist</h3></div><span class="pill" id="checkCount">0 / 3 done</span></div><div class="checklist"><label><input type="checkbox" data-check="warmup"> Complete a comfortable warm-up</label><label><input type="checkbox" data-check="movement"> Do today's planned movement</label><label><input type="checkbox" data-check="recovery"> Take time to recover and rest</label></div></article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">KEEP IT CONSISTENT</p>
+              <h3>Today's checklist</h3>
+            </div>
+            <span class="pill" id="checkCount">0 / 3 done</span>
+          </div>
+
+          <div class="checklist">
+            <label><input type="checkbox" data-check="warmup"> Complete a comfortable warm-up</label>
+            <label><input type="checkbox" data-check="movement"> Do today's planned movement</label>
+            <label><input type="checkbox" data-check="recovery"> Take time to recover and rest</label>
+          </div>
+        </article>
+
       </section>
 
+      <!-- WORKOUT TRACKER -->
       <section class="page" id="page-workout">
-        <div class="page-intro"><p class="eyebrow">MOVE • RECORD • REVIEW</p><h2>Workout tracker</h2><p>Log activity at a comfortable level. Rest days are part of training.</p></div>
+
+        <div class="page-intro">
+          <p class="eyebrow">MOVE • RECORD • REVIEW</p>
+          <h2>Workout tracker</h2>
+          <p>Log activity at a comfortable level. Rest days are part of training.</p>
+        </div>
+
         <div class="two-col">
-          <form class="panel form-grid" id="workoutForm"><h3 class="full">Log a workout</h3><label>Activity<input name="activity" required placeholder="e.g. brisk walk, mobility"></label><label>Duration (minutes)<input name="duration" type="number" min="1" max="300" required placeholder="30"></label><label>Intensity<select name="intensity"><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label><label>Date<input name="date" type="date" required></label><label class="full">Notes<textarea name="notes" rows="2" placeholder="How did it feel?"></textarea></label><button class="primary full">Save workout</button></form>
-          <article class="panel"><p class="eyebrow">YOUR LOG</p><h3>Recent workouts</h3><div id="workoutList" class="entry-list empty-state">No workouts logged yet.</div></article>
+
+          <form class="panel form-grid" id="workoutForm">
+            <h3 class="full">Log a workout</h3>
+
+            <label>Activity
+              <input name="activity" required placeholder="e.g. brisk walk, mobility">
+            </label>
+
+            <label>Duration (minutes)
+              <input name="duration" type="number" min="1" max="300" required placeholder="30">
+            </label>
+
+            <label>Intensity
+              <select name="intensity">
+                <option>Easy</option>
+                <option>Moderate</option>
+                <option>Challenging</option>
+              </select>
+            </label>
+
+            <label>Date
+              <input name="date" type="date" required>
+            </label>
+
+            <label class="full">Notes
+              <textarea name="notes" rows="2" placeholder="How did it feel?"></textarea>
+            </label>
+
+            <button class="primary full">Save workout</button>
+          </form>
+
+          <article class="panel">
+            <p class="eyebrow">YOUR LOG</p>
+            <h3>Recent workouts</h3>
+            <div id="workoutList" class="entry-list empty-state">
+              No workouts logged yet.
+            </div>
+          </article>
+
         </div>
       </section>
 
+      <!-- KARATE -->
       <section class="page" id="page-karate">
-        <div class="page-intro"><p class="eyebrow">SHOTOKAN • KATA • KUMITE</p><h2>Karate training</h2><p>Build skill with coach-supervised practice, good technique and recovery.</p></div>
+
+        <div class="page-intro">
+          <p class="eyebrow">SHOTOKAN • KATA • KUMITE</p>
+          <h2>Karate training</h2>
+          <p>Build skill with coach-supervised practice, good technique and recovery.</p>
+        </div>
+
         <div class="feature-grid">
-          <article class="panel karate-card"><div class="big-emoji">🥋</div><h3>Kata practice</h3><p>Work on stance, balance, rhythm and precision. Ask your instructor which kata to focus on.</p><button class="secondary" data-karate="Kata practice">Log kata session</button></article>
-          <article class="panel karate-card"><div class="big-emoji">🥊</div><h3>Kumite practice</h3><p>Practice distance, timing, control and awareness with your instructor's safety rules.</p><button class="secondary" data-karate="Kumite practice">Log kumite session</button></article>
-          <article class="panel karate-card"><div class="big-emoji">🧘</div><h3>Mobility & recovery</h3><p>Gentle mobility, breathing and recovery work can support consistent training.</p><button class="secondary" data-karate="Mobility & recovery">Log recovery session</button></article>
+
+          <article class="panel karate-card">
+            <div class="big-emoji">🥋</div>
+            <h3>Kata practice</h3>
+            <p>Work on stance, balance, rhythm and precision. Ask your instructor which kata to focus on.</p>
+            <button class="secondary" data-karate="Kata practice">Log kata session</button>
+          </article>
+
+          <article class="panel karate-card">
+            <div class="big-emoji">🥊</div>
+            <h3>Kumite practice</h3>
+            <p>Practice distance, timing, control and awareness with your instructor's safety rules.</p>
+            <button class="secondary" data-karate="Kumite practice">Log kumite session</button>
+          </article>
+
+          <article class="panel karate-card">
+            <div class="big-emoji">🧘</div>
+            <h3>Mobility & recovery</h3>
+            <p>Gentle mobility, breathing and recovery work can support consistent training.</p>
+            <button class="secondary" data-karate="Mobility & recovery">Log recovery session</button>
+          </article>
+
         </div>
-        <article class="panel"><div class="section-head"><h3>Karate session history</h3><span class="pill" id="karateCount">0 sessions</span></div><div id="karateList" class="entry-list empty-state">No karate sessions logged yet.</div></article>
+
+        <article class="panel">
+          <div class="section-head">
+            <h3>Karate session history</h3>
+            <span class="pill" id="karateCount">0 sessions</span>
+          </div>
+          <div id="karateList" class="entry-list empty-state">
+            No karate sessions logged yet.
+          </div>
+        </article>
+
       </section>
-<section class="page" id="page-diet">
 
-  <div class="page-intro">
-    <p class="eyebrow">FUEL • ENJOY • RECOVER</p>
-    <h2>Professional Diet Planner</h2>
-    <p>Choose balanced meals and monitor your daily nutrition.</p>
-  </div>
+      <!-- DIET PLANNER -->
+      <section class="page" id="page-diet">
 
-  <!-- Nutrition summary -->
-  <div class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon green">🥗</span>
-      <p>Selected dishes</p>
-      <strong id="selectedCount">0</strong>
-      <small id="selectedMealLabel">0 dishes</small>
-    </article>
+        <div class="page-intro">
+          <p class="eyebrow">FUEL • ENJOY • RECOVER</p>
+          <h2>Professional Diet Planner</h2>
+          <p>Choose balanced meals and monitor your daily nutrition.</p>
+        </div>
 
-    <article class="stat-card">
-      <span class="stat-icon orange">🔥</span>
-      <p>Total calories</p>
-      <strong id="totalDietCalories">0 kcal</strong>
-      <small>Selected meals</small>
-    </article>
+        <div class="stats-grid">
 
-    <article class="stat-card">
-      <span class="stat-icon blue">💪</span>
-      <p>Total protein</p>
-      <strong id="totalDietProtein">0 g</strong>
-      <small>Selected meals</small>
-    </article>
-  </div>
+          <article class="stat-card">
+            <span class="stat-icon green">🥗</span>
+            <p>Selected dishes</p>
+            <strong id="selectedCount">0</strong>
+            <small id="selectedMealLabel">0 dishes</small>
+          </article>
 
-  <!-- Filters -->
-  <div class="panel diet-controls">
+          <article class="stat-card">
+            <span class="stat-icon orange">🔥</span>
+            <p>Total calories</p>
+            <strong id="totalDietCalories">0 kcal</strong>
+            <small>Selected meals</small>
+          </article>
 
-    <label>
-      Food preference
-      <select id="foodPreference">
-        <option value="all">Vegetarian + Non-vegetarian</option>
-        <option value="veg">Vegetarian only</option>
-        <option value="nonveg">Non-vegetarian only</option>
-      </select>
-    </label>
+          <article class="stat-card">
+            <span class="stat-icon blue">💪</span>
+            <p>Total protein</p>
+            <strong id="totalDietProtein">0 g</strong>
+            <small>Selected meals</small>
+          </article>
 
-    <label>
-      Meal category
-      <select id="mealCategory">
-        <option value="all">All meals</option>
-        <option value="breakfast">Breakfast</option>
-        <option value="midmorning">Mid-morning</option>
-        <option value="lunch">Lunch</option>
-        <option value="preworkout">Pre-workout</option>
-        <option value="dinner">Dinner</option>
-      </select>
-    </label>
+        </div>
 
-    <div class="dish-counter">
-      Available dishes: <strong id="dishCount">21</strong>
-    </div>
+        <div class="panel diet-controls">
 
-  </div>
+          <label>
+            Food preference
+            <select id="foodPreference">
+              <option value="all">Vegetarian + Non-vegetarian</option>
+              <option value="veg">Vegetarian only</option>
+              <option value="nonveg">Non-vegetarian only</option>
+            </select>
+          </label>
 
-  <!-- Meal cards -->
-  <div class="meal-grid" id="professionalMealGrid"></div>
+          <label>
+            Meal category
+            <select id="mealCategory">
+              <option value="all">All meals</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="midmorning">Mid-morning</option>
+              <option value="lunch">Lunch</option>
+              <option value="preworkout">Pre-workout</option>
+              <option value="dinner">Dinner</option>
+            </select>
+          </label>
 
-  <!-- Daily meal schedule -->
-  <article class="panel diet-schedule-panel">
+          <div class="dish-counter">
+            Available dishes: <strong id="dishCount">21</strong>
+          </div>
 
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">YOUR DAILY NUTRITION</p>
-        <h3>My Daily Meal Schedule</h3>
-      </div>
-      <span class="pill">Meal planner</span>
-    </div>
+        </div>
 
-    <div id="dailyMealSchedule">
-      <p class="diet-empty">
-        Select dishes to create your daily meal schedule.
-      </p>
-    </div>
+        <div class="meal-grid" id="professionalMealGrid"></div>
 
-    <div class="button-row diet-actions">
-      <button class="primary" id="saveDiet">Save meal plan</button>
-      <button class="secondary" id="clearDiet">Clear meal plan</button>
-    </div>
+        <article class="panel diet-schedule-panel">
 
-  </article>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">YOUR DAILY NUTRITION</p>
+              <h3>My Daily Meal Schedule</h3>
+            </div>
+            <span class="pill">Meal planner</span>
+          </div>
 
-  <p class="note">
-    Nutrition values are estimates and depend on ingredients and portion sizes.
-    Adjust meals to your needs and seek qualified dietary advice when necessary.
-  </p>
+          <div id="dailyMealSchedule">
+            <p class="diet-empty">
+              Select dishes to create your daily meal schedule.
+            </p>
+          </div>
 
-</section>
-     
+          <div class="button-row diet-actions">
+            <button class="primary" id="saveDiet">Save meal plan</button>
+            <button class="secondary" id="clearDiet">Clear meal plan</button>
+          </div>
+
+        </article>
+
+        <p class="note">
+          Nutrition values are estimates and depend on ingredients and portion sizes.
+          Adjust meals to your needs and seek qualified dietary advice when necessary.
+        </p>
+
+      </section>
+
+      <!-- WATER TRACKER -->
       <section class="page" id="page-water">
-        <div class="page-intro"><p class="eyebrow">HYDRATION CHECK-IN</p><h2>Water intake</h2><p>Log what you drink. Needs vary with weather, activity and individual health.</p></div>
-        <article class="panel water-panel"><div class="water-visual"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span id="waterBig">0</span></div></div><div class="water-content"><p class="eyebrow">TODAY'S LOG</p><h2><span id="waterNumber">0</span> glasses</h2><p>Use this as a simple record, not a strict target. Drink when thirsty and follow your coach or clinician's advice during training or hot weather.</p><div class="button-row"><button class="primary" id="addWater">+ Add a glass</button><button class="secondary" id="removeWater">− Remove</button><button class="text-button" id="resetWater">Reset today</button></div><p class="note" id="waterMessage"></p></div></article>
+
+        <div class="page-intro">
+          <p class="eyebrow">HYDRATION CHECK-IN</p>
+          <h2>Water intake</h2>
+          <p>Log what you drink. Needs vary with weather, activity and individual health.</p>
+        </div>
+
+        <article class="panel water-panel">
+
+          <div class="water-visual">
+            <div class="water-glass">
+              <div class="water-fill" id="waterFill"></div>
+              <span id="waterBig">0</span>
+            </div>
+          </div>
+
+          <div class="water-content">
+            <p class="eyebrow">TODAY'S LOG</p>
+            <h2><span id="waterNumber">0</span> glasses</h2>
+
+            <p>
+              Use this as a simple record, not a strict target. Drink when thirsty
+              and follow your coach or clinician's advice during training or hot weather.
+            </p>
+
+            <div class="button-row">
+              <button class="primary" id="addWater">+ Add a glass</button>
+              <button class="secondary" id="removeWater">− Remove</button>
+              <button class="text-button" id="resetWater">Reset today</button>
+            </div>
+
+            <p class="note" id="waterMessage"></p>
+          </div>
+
+        </article>
       </section>
 
+      <!-- BMI -->
       <section class="page" id="page-bmi">
-        <div class="page-intro"><p class="eyebrow">HEALTH INFORMATION</p><h2>BMI calculator</h2><p>For learning only. BMI is a screening measure, not a diagnosis or a judgement of health.</p></div>
+
+        <div class="page-intro">
+          <p class="eyebrow">HEALTH INFORMATION</p>
+          <h2>BMI calculator</h2>
+          <p>For learning only. BMI is a screening measure, not a diagnosis or a judgement of health.</p>
+        </div>
+
         <div class="two-col">
-          <form class="panel form-grid" id="bmiForm"><h3 class="full">Enter measurements</h3><label>Height (cm)<input type="number" name="height" min="80" max="230" step="0.1" required placeholder="e.g. 160"></label><label>Weight (kg)<input type="number" name="weight" min="20" max="300" step="0.1" required placeholder="e.g. 55"></label><button class="primary full">Calculate BMI</button><p class="note full">For anyone under 18, BMI needs age- and sex-specific growth charts and professional interpretation. This calculator will not label a teen's result.</p></form>
-          <article class="panel bmi-result"><p class="eyebrow">YOUR RESULT</p><div class="bmi-number" id="bmiValue">—</div><h3 id="bmiHeading">Ready when you are</h3><p id="bmiText">Enter your measurements to see the calculation.</p></article>
+
+          <form class="panel form-grid" id="bmiForm">
+            <h3 class="full">Enter measurements</h3>
+
+            <label>Height (cm)
+              <input type="number" name="height" min="80" max="230" step="0.1" required placeholder="e.g. 160">
+            </label>
+
+            <label>Weight (kg)
+              <input type="number" name="weight" min="20" max="300" step="0.1" required placeholder="e.g. 55">
+            </label>
+
+            <button class="primary full">Calculate BMI</button>
+
+            <p class="note full">
+              For anyone under 18, BMI needs age- and sex-specific growth charts
+              and professional interpretation. This calculator will not label a teen's result.
+            </p>
+          </form>
+
+          <article class="panel bmi-result">
+            <p class="eyebrow">YOUR RESULT</p>
+            <div class="bmi-number" id="bmiValue">—</div>
+            <h3 id="bmiHeading">Ready when you are</h3>
+            <p id="bmiText">Enter your measurements to see the calculation.</p>
+          </article>
+
         </div>
       </section>
-    
 
+      <!-- TRAINING PLANS -->
       <section class="page" id="page-plans">
-        <div class="page-intro"><p class="eyebrow">CHOOSE YOUR JOURNEY</p><h2>Animated training plans</h2><p>Select a duration. Your day-by-day plan animates as you move through it.</p></div>
-        <div class="plan-selector" id="planSelector"><button class="plan-option active" data-days="7">7 days</button><button class="plan-option" data-days="15">15 days</button><button class="plan-option" data-days="30">30 days</button></div>
-        <article class="panel plan-panel"><div class="section-head"><div><p class="eyebrow" id="planEyebrow">7-DAY STARTER</p><h3 id="planTitle">Build a steady routine</h3></div><span class="pill" id="planProgressText">0 / 7 completed</span></div><div class="progress-track"><div class="progress-fill" id="planProgress"></div></div><div class="plan-day-nav"><button class="secondary" id="prevDay">← Previous</button><strong id="dayLabel">Day 1 of 7</strong><button class="secondary" id="nextDay">Next →</button></div><div class="day-card" id="dayCard"><div class="day-number" id="dayNumber">01</div><div class="day-info"><span class="pill" id="dayType">MOVEMENT</span><h3 id="dayName">Easy full-body movement</h3><p id="dayDescription">Start gently and focus on comfortable movement.</p><ul id="dayTasks"></ul><p class="note" id="dayTip"></p><button class="primary" id="completeDay">Mark day complete</button></div></div><div class="day-dots" id="dayDots"></div></article>
-        <p class="note">Plans are adaptable examples, not a requirement to train every day. Follow your instructor, take rest when needed and stop if you feel unwell or experience pain.</p>
+
+        <div class="page-intro">
+          <p class="eyebrow">CHOOSE YOUR JOURNEY</p>
+          <h2>Animated training plans</h2>
+          <p>Select a duration. Your day-by-day plan animates as you move through it.</p>
+        </div>
+
+        <div class="plan-selector" id="planSelector">
+          <button class="plan-option active" data-days="7">7 days</button>
+          <button class="plan-option" data-days="15">15 days</button>
+          <button class="plan-option" data-days="30">30 days</button>
+        </div>
+
+        <article class="panel plan-panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" id="planEyebrow">7-DAY STARTER</p>
+              <h3 id="planTitle">Build a steady routine</h3>
+            </div>
+            <span class="pill" id="planProgressText">0 / 7 completed</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="planProgress"></div>
+          </div>
+
+          <div class="plan-day-nav">
+            <button class="secondary" id="prevDay">← Previous</button>
+            <strong id="dayLabel">Day 1 of 7</strong>
+            <button class="secondary" id="nextDay">Next →</button>
+          </div>
+
+          <div class="day-card" id="dayCard">
+            <div class="day-number" id="dayNumber">01</div>
+
+            <div class="day-info">
+              <span class="pill" id="dayType">MOVEMENT</span>
+              <h3 id="dayName">Easy full-body movement</h3>
+              <p id="dayDescription">Start gently and focus on comfortable movement.</p>
+              <ul id="dayTasks"></ul>
+              <p class="note" id="dayTip"></p>
+              <button class="primary" id="completeDay">Mark day complete</button>
+            </div>
+          </div>
+
+          <div class="day-dots" id="dayDots"></div>
+
+        </article>
+
+        <p class="note">
+          Plans are adaptable examples, not a requirement to train every day.
+          Follow your instructor, take rest when needed and stop if you feel unwell or experience pain.
+        </p>
+
       </section>
 
+      <!-- VIDEOS -->
       <section class="page" id="page-videos">
-        <div class="page-intro"><p class="eyebrow">LEARN THE MOVEMENT</p><h2>Exercise video library</h2><p>Search for a movement and open a guided video from a trusted source.</p></div>
-        <div class="panel video-search"><input id="videoSearch" placeholder="Search mobility, warm-up, kata..." aria-label="Search videos"><span>⌕</span></div><div class="video-grid" id="videoGrid"></div><p class="note">Video links open YouTube search results, not an embedded or vetted lesson. Choose age-appropriate instruction and ask your coach to check technique.</p>
+
+        <div class="page-intro">
+          <p class="eyebrow">LEARN THE MOVEMENT</p>
+          <h2>Exercise video library</h2>
+          <p>Search for a movement and open a guided video from a trusted source.</p>
+        </div>
+
+        <div class="panel video-search">
+          <input id="videoSearch" placeholder="Search mobility, warm-up, kata..." aria-label="Search videos">
+          <span>⌕</span>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <p class="note">
+          Video links open YouTube search results, not an embedded or vetted lesson.
+          Choose age-appropriate instruction and ask your coach to check technique.
+        </p>
+
       </section>
 
+      <!-- REMINDERS -->
       <section class="page" id="page-reminders">
-        <div class="page-intro"><p class="eyebrow">MAKE SPACE FOR GOOD HABITS</p><h2>Daily reminders</h2><p>Create reminders for practice, hydration, meals or rest. Browser notifications require permission.</p></div>
+
+        <div class="page-intro">
+          <p class="eyebrow">MAKE SPACE FOR GOOD HABITS</p>
+          <h2>Daily reminders</h2>
+          <p>Create reminders for practice, hydration, meals or rest. Browser notifications require permission.</p>
+        </div>
+
         <div class="two-col">
-          <form class="panel form-grid" id="reminderForm"><h3 class="full">Add a reminder</h3><label class="full">Reminder name<input name="title" required placeholder="e.g. Evening karate class"></label><label>Time<input name="time" type="time" required></label><label>Repeat<select name="repeat"><option>Every day</option><option>Weekdays</option><option>Weekends</option></select></label><button class="primary full">Add reminder</button><button class="secondary full" type="button" id="notifyPermission">Enable browser notifications</button><p class="note full" id="notificationStatus">Notifications work only while this site is open and permission is granted.</p></form>
-          <article class="panel"><p class="eyebrow">YOUR ROUTINE</p><h3>Saved reminders</h3><div id="reminderList" class="entry-list empty-state">No reminders added yet.</div></article>
+
+          <form class="panel form-grid" id="reminderForm">
+            <h3 class="full">Add a reminder</h3>
+
+            <label class="full">Reminder name
+              <input name="title" required placeholder="e.g. Evening karate class">
+            </label>
+
+            <label>Time
+              <input name="time" type="time" required>
+            </label>
+
+            <label>Repeat
+              <select name="repeat">
+                <option>Every day</option>
+                <option>Weekdays</option>
+                <option>Weekends</option>
+              </select>
+            </label>
+
+            <button class="primary full">Add reminder</button>
+
+            <button class="secondary full" type="button" id="notifyPermission">
+              Enable browser notifications
+            </button>
+
+            <p class="note full" id="notificationStatus">
+              Notifications work only while this site is open and permission is granted.
+            </p>
+          </form>
+
+          <article class="panel">
+            <p class="eyebrow">YOUR ROUTINE</p>
+            <h3>Saved reminders</h3>
+            <div id="reminderList" class="entry-list empty-state">
+              No reminders added yet.
+            </div>
+          </article>
+
         </div>
       </section>
 
+      <!-- PROFILE -->
       <section class="page" id="page-profile">
-        <div class="page-intro"><p class="eyebrow">YOUR SPACE</p><h2>Profile & settings</h2><p>Set a display name and training preferences for this device.</p></div>
-        <form class="panel form-grid" id="profileForm"><h3 class="full">Your profile</h3><label>Name<input name="name" maxlength="40" placeholder="Your name"></label><label>Training focus<select name="focus"><option>General fitness</option><option>Karate / Kumite</option><option>Mobility & flexibility</option><option>Healthy daily habits</option></select></label><label class="full">About your routine<textarea name="about" rows="3" placeholder="Optional notes"></textarea></label><button class="primary full">Save profile</button><p class="note full">This is a local profile, not an online account. Your data is stored in this browser on this device. Do not enter passwords or sensitive information.</p></form>
-        <article class="panel danger-zone"><h3>Data controls</h3><p>Export a backup or clear the information stored by this website on this device.</p><div class="button-row"><button class="secondary" id="exportData">Export my data</button><button class="danger" id="clearData">Clear all local data</button></div></article>
+
+        <div class="page-intro">
+          <p class="eyebrow">YOUR SPACE</p>
+          <h2>Profile & settings</h2>
+          <p>Set a display name and training preferences for this device.</p>
+        </div>
+
+        <form class="panel form-grid" id="profileForm">
+          <h3 class="full">Your profile</h3>
+
+          <label>Name
+            <input name="name" maxlength="40" placeholder="Your name">
+          </label>
+
+          <label>Training focus
+            <select name="focus">
+              <option>General fitness</option>
+              <option>Karate / Kumite</option>
+              <option>Mobility & flexibility</option>
+              <option>Healthy daily habits</option>
+            </select>
+          </label>
+
+          <label class="full">About your routine
+            <textarea name="about" rows="3" placeholder="Optional notes"></textarea>
+          </label>
+
+          <button class="primary full">Save profile</button>
+
+          <p class="note full">
+            This is a local profile, not an online account.
+            Your data is stored in this browser on this device.
+            Do not enter passwords or sensitive information.
+          </p>
+        </form>
+
+        <article class="panel danger-zone">
+          <h3>Data controls</h3>
+          <p>Export a backup or clear the information stored by this website on this device.</p>
+
+          <div class="button-row">
+            <button class="secondary" id="exportData">Export my data</button>
+            <button class="danger" id="clearData">Clear all local data</button>
+          </div>
+        </article>
+
       </section>
 
-      <footer>FITTRACK <span>•</span> TRAIN SMART. RECOVER WELL. STAY CONSISTENT.</footer>
+      <footer>
+        FITTRACK <span>•</span> TRAIN SMART. RECOVER WELL. STAY CONSISTENT.
+      </footer>
+
     </main>
   </div>
+
   <div class="toast" id="toast" role="status"></div>
+
+  <!-- Main JavaScript -->
   <script src="script.js"></script>
-  
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  <!-- Firebase Authentication -->
+  <script type="module">
 
-  // Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
-    authDomain: "fittrack-3d4b.firebaseapp.com",
-    projectId: "fittrack-3d4b",
-    storageBucket: "fittrack-3d4b.firebasestorage.app",
-    messagingSenderId: "131172220660",
-    appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
-  };
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  // Initialize Authentication
-  const auth = getAuth(app);
+    const firebaseConfig = {
+      apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
+      authDomain: "fittrack-3d4b.firebaseapp.com",
+      projectId: "fittrack-3d4b",
+      storageBucket: "fittrack-3d4b.firebasestorage.app",
+      messagingSenderId: "131172220660",
+      appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
+    };
 
-  // Get HTML elements
- 
-    if (user) {
-      userEmail.textContent = user.email || "Logged in";
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-      loginBtn.style.display = "none";
-      logoutBtn.style.display = "inline-block";
+    // HTML elements
+    const userEmail = document.getElementById("user-email");
+    const loginBtn = document.getElementById("nav-login-btn");
+    const logoutBtn = document.getElementById("nav-logout-btn");
 
-    } else {
-      userEmail.textContent = "";
+    // Authentication state
+    onAuthStateChanged(auth, (user) => {
 
-      loginBtn.style.display = "inline-block";
-      logoutBtn.style.display = "none";
-    }
+      if (user) {
 
-  });
+        userEmail.textContent = user.email || "Logged in";
 
-  // Logout functionality
-  logoutBtn.addEventListener("click", async () => {
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
 
-    try {
-      await signOut(auth);
+      } else {
 
-      alert("Logged out successfully!");
+        userEmail.textContent = "";
 
-      window.location.href = "login.html";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
 
-    } catch (error) {
-      console.error("Logout error:", error);
-      alert("Logout failed: " + error.message);
-    }
+      }
 
-  });
+    });
 
-</script>
+    // Logout functionality
+    logoutBtn.addEventListener("click", async () => {
 
+      try {
 
-<script src="script.js"></script>
+        await signOut(auth);
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        window.location.href = "login.html";
 
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      } catch (error) {
 
-  // Firebase configuration
-  const firebaseConfig = {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "fittrack-3d4b.firebaseapp.com",
-    projectId: "fittrack-3d4b",
-    storageBucket: "fittrack-3d4b.firebasestorage.app",
-    messagingSenderId: "131172220660",
-    appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
-  };
+        console.error("Logout error:", error);
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
+        alert("Logout failed: " + error.message);
 
-  // Initialize Firebase Authentication
-  const auth = getAuth(app);
+      }
 
-  // Get HTML elements
-  const userEmail = document.getElementById("user-email");
-  const loginBtn = document.getElementById("nav-login-btn");
-  const logoutBtn = document.getElementById("nav-logout-btn");
+    });
 
-  // Check authentication state
-  onAuthStateChanged(auth, (user) => {
-
-    if (user) {
-
-      // User is logged in
-      userEmail.textContent = user.email || "Logged in";
-
-      loginBtn.style.display = "none";
-      logoutBtn.style.display = "inline-block";
-
-    } else {
-
-      // User is logged out
-      userEmail.textContent = "";
-
-      loginBtn.style.display = "inline-block";
-      logoutBtn.style.display = "none";
-
-    }
-
-  });
-
-  // Logout functionality
-  logoutBtn.addEventListener("click", async () => {
-
-    try {
-
-      await signOut(auth);
-
-      alert("Logged out successfully!");
-
-      window.location.href = "login.html";
-
-    } catch (error) {
-
-      console.error("Logout error:", error);
-
-      alert("Logout failed: " + error.message);
-
-    }
-
-  });
-
-</script>
+  </script>
 
 </body>
 </html>
