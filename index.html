@@ -271,13 +271,7 @@
   const auth = getAuth(app);
 
   // Get HTML elements
-  const userEmail = document.getElementById("user-email");
-  const loginBtn = document.getElementById("nav-login-btn");
-  const logoutBtn = document.getElementById("nav-logout-btn");
-
-  // Check authentication state
-  onAuthStateChanged(auth, (user) => {
-
+ 
     if (user) {
       userEmail.textContent = user.email || "Logged in";
 
