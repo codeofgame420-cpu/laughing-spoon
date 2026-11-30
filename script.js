@@ -473,14 +473,3 @@ document.addEventListener("click", function(event) {
 });
 
 ftRenderKarate();
-// TEMPORARY KARATE CLICK TEST
-
-document.addEventListener("click", function(event) {
-    const button = event.target.closest("[data-karate]");
-
-    if (button) {
-        alert("Karate button clicked: " +
-              button.getAttribute("data-karate"));
-    }
-});
-
