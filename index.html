@@ -307,13 +307,37 @@
 </script>
 
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
+    authDomain: "fittrack-3d4b.firebaseapp.com",
+    projectId: "fittrack-3d4b",
+    storageBucket: "fittrack-3d4b.firebasestorage.app",
+    messagingSenderId: "131172220660",
+    appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Select HTML elements
   const userEmail = document.getElementById("user-email");
   const loginBtn = document.getElementById("nav-login-btn");
   const logoutBtn = document.getElementById("nav-logout-btn");
 
+  // Monitor login status
   onAuthStateChanged(auth, (user) => {
     if (user) {
-      userEmail.textContent = user.email;
+      userEmail.textContent = user.email || "Logged in";
       loginBtn.style.display = "none";
       logoutBtn.style.display = "inline-block";
     } else {
@@ -323,6 +347,25 @@
     }
   });
 
+  <button
+  type="button"
+  id="nav-logout-btn"
+  style="display:none;">
+  Log Out
+</button>
+  });
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+  <script type="module">
+    // Firebase initialization
+    // Authentication state
+    // Logout functionality
+  </script>
+
+</body>
+</html>
   logoutBtn.addEventListener("click", async () => {
     try {
       await signOut(auth);
