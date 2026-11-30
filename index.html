@@ -307,6 +307,8 @@
 </script>
 
 
+<script src="script.js"></script>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -316,8 +318,9 @@
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+  // Firebase configuration
   const firebaseConfig = {
-    apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
+    apiKey: "YOUR_FIREBASE_API_KEY",
     authDomain: "fittrack-3d4b.firebaseapp.com",
     projectId: "fittrack-3d4b",
     storageBucket: "fittrack-3d4b.firebasestorage.app",
@@ -327,54 +330,60 @@
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
+
+  // Initialize Firebase Authentication
   const auth = getAuth(app);
 
-  // Select HTML elements
+  // Get HTML elements
   const userEmail = document.getElementById("user-email");
   const loginBtn = document.getElementById("nav-login-btn");
   const logoutBtn = document.getElementById("nav-logout-btn");
 
-  // Monitor login status
+  // Check authentication state
   onAuthStateChanged(auth, (user) => {
+
     if (user) {
+
+      // User is logged in
       userEmail.textContent = user.email || "Logged in";
+
       loginBtn.style.display = "none";
       logoutBtn.style.display = "inline-block";
+
     } else {
+
+      // User is logged out
       userEmail.textContent = "";
+
       loginBtn.style.display = "inline-block";
       logoutBtn.style.display = "none";
+
     }
+
   });
 
-  <button
-  type="button"
-  id="nav-logout-btn"
-  style="display:none;">
-  Log Out
-</button>
-  });
-  <div class="toast" id="toast" role="status"></div>
-
-  <script src="script.js"></script>
-
-  <script type="module">
-    // Firebase initialization
-    // Authentication state
-    // Logout functionality
-  </script>
-
-</body>
-</html>
+  // Logout functionality
   logoutBtn.addEventListener("click", async () => {
+
     try {
+
       await signOut(auth);
+
       alert("Logged out successfully!");
+
+      window.location.href = "login.html";
+
     } catch (error) {
-      alert(error.message);
+
+      console.error("Logout error:", error);
+
+      alert("Logout failed: " + error.message);
+
     }
+
   });
+
 </script>
-  
+
 </body>
 </html>
