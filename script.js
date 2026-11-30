@@ -533,13 +533,3 @@ document.addEventListener("click", function(event) {
 });
 
 ftUpdateWater();
-// TEMPORARY WATER BUTTON TEST
-
-document.addEventListener("click", function(event) {
-    const button = event.target.closest("#addWater");
-
-    if (button) {
-        alert("Add Water button is working!");
-    }
-});
-
