@@ -244,7 +244,8 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
-  <script type="module">
+  
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
   import {
@@ -253,6 +254,7 @@
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+  // Firebase configuration
   const firebaseConfig = {
     apiKey: "AIzaSyAnI7NKozFGf8tsBqq6N_-dZTjgM-M9cnU",
     authDomain: "fittrack-3d4b.firebaseapp.com",
@@ -262,17 +264,54 @@
     appId: "1:131172220660:web:213f0901a68d9d8f2e28a1"
   };
 
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  // Initialize Authentication
+  const auth = getAuth(app);
+
+  // Get HTML elements
+  const userEmail = document.getElementById("user-email");
+  const loginBtn = document.getElementById("nav-login-btn");
+  const logoutBtn = document.getElementById("nav-logout-btn");
+
+  // Check authentication state
   onAuthStateChanged(auth, (user) => {
-  if (user) {
-    userEmail.textContent = user.email;
-    loginBtn.style.display = "none";
-    logoutBtn.style.display = "inline-block";
-  } else {
-    userEmail.textContent = "";
-    loginBtn.style.display = "inline-block";
-    logoutBtn.style.display = "none";
-  }
-});
+
+    if (user) {
+      userEmail.textContent = user.email || "Logged in";
+
+      loginBtn.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+
+    } else {
+      userEmail.textContent = "";
+
+      loginBtn.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+    }
+
+  });
+
+  // Logout functionality
+  logoutBtn.addEventListener("click", async () => {
+
+    try {
+      await signOut(auth);
+
+      alert("Logged out successfully!");
+
+      window.location.href = "login.html";
+
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Logout failed: " + error.message);
+    }
+
+  });
+
+</script>
+
 
   const userEmail = document.getElementById("user-email");
   const loginBtn = document.getElementById("nav-login-btn");
