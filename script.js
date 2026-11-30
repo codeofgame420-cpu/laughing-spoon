@@ -315,4 +315,92 @@ if (document.readyState === "loading") {
   initializeMobileMenu();
 
 }
+/* ==========================================
+   FITTRACK - PAGE NAVIGATION FIX
+========================================== */
 
+document.addEventListener("click", function (event) {
+
+  // Sidebar menu navigation
+  const navButton = event.target.closest("[data-page]");
+
+  // Dashboard quick action navigation
+  const goButton = event.target.closest("[data-go]");
+
+  let pageName = null;
+
+  if (navButton) {
+    pageName = navButton.dataset.page;
+  }
+
+  if (goButton) {
+    pageName = goButton.dataset.go;
+  }
+
+  // Avatar opens profile
+  if (event.target.closest("#avatarBtn")) {
+    pageName = "profile";
+  }
+
+  if (!pageName) return;
+
+  const targetPage = document.getElementById("page-" + pageName);
+
+  if (!targetPage) {
+    console.error("Page not found:", pageName);
+    return;
+  }
+
+  // Hide all pages
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  // Show selected page
+  targetPage.classList.add("active");
+
+  // Update active menu button
+  document.querySelectorAll(".nav-link").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const activeButton = document.querySelector(
+    '.nav-link[data-page="' + pageName + '"]'
+  );
+
+  if (activeButton) {
+    activeButton.classList.add("active");
+  }
+
+  // Update page title
+  const titles = {
+    dashboard: "Dashboard",
+    workout: "Workout tracker",
+    karate: "Karate training",
+    diet: "Diet planner",
+    water: "Water intake",
+    bmi: "BMI calculator",
+    plans: "Training plans",
+    videos: "Exercise library",
+    reminders: "Reminders",
+    profile: "Profile"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[pageName] || "FitTrack";
+
+  // Close mobile menu
+  const sidebar = document.getElementById("sidebar");
+  const menuBtn = document.getElementById("menuBtn");
+
+  if (sidebar) sidebar.classList.remove("open");
+
+  if (menuBtn) {
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+
+});
