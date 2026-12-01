@@ -639,94 +639,83 @@ updateWater();
     }
   };
 
-  // Balanced weekly schedule with recovery days
-  const weeklyActivities = [
-    {
-      type: "MOVEMENT",
-      name: "Comfortable full-body movement",
-      description: "Begin with gentle movements and comfortable mobility.",
-      tasks: [
-        "5 minutes of easy warm-up",
-        "Gentle arm and shoulder mobility",
-        "Comfortable walking",
-        "Gentle cool-down"
-      ],
-      tip: "Focus on comfortable movement rather than speed."
-    },
-    {
-      type: "STRENGTH",
-      name: "Basic strength and coordination",
-      description: "Practice controlled, beginner-friendly movements.",
-      tasks: [
-        "Gentle warm-up",
-        "Wall push-ups at a comfortable level",
-        "Controlled chair squats if comfortable",
-        "Easy balance practice",
-        "Cool-down"
-      ],
-      tip: "Maintain good technique and take breaks when needed."
-    },
-    {
-      type: "RECOVERY",
-      name: "Mobility and recovery",
-      description: "Give your body time to recover.",
-      tasks: [
-        "Gentle walking",
-        "Easy shoulder mobility",
-        "Comfortable hip mobility",
-        "Relaxed breathing"
-      ],
-      tip: "Recovery is an important part of training."
-    },
-    {
-      type: "KARATE",
-      name: "Karate fundamentals",
-      description: "Focus on technical quality under instructor guidance.",
-      tasks: [
-        "Practice basic stances",
-        "Review kihon fundamentals",
-        "Practice controlled footwork",
-        "Review one familiar kata with your instructor"
-      ],
-      tip: "Follow your karate instructor's guidance."
-    },
-    {
-      type: "CARDIO",
-      name: "Light cardio and coordination",
-      description: "Enjoy comfortable aerobic movement.",
-      tasks: [
-        "Easy walking",
-        "Gentle marching",
-        "Simple coordination activities",
-        "Relaxed cool-down"
-      ],
-      tip: "Choose a pace where you can still speak comfortably."
-    },
-    {
-      type: "KARATE",
-      name: "Karate skill review",
-      description: "Review familiar skills in a controlled training environment.",
-      tasks: [
-        "Warm-up",
-        "Review familiar kihon",
-        "Practice kata with attention to form",
-        "Review technique with your instructor"
-      ],
-      tip: "Avoid adding extra intensity when you already have karate classes."
-    },
-    {
-      type: "REST",
-      name: "Rest and recovery day",
-      description: "Take a break from structured training.",
-      tasks: [
-        "Allow time for recovery",
-        "Enjoy normal daily activities",
-        "Stay comfortably hydrated",
-        "Get adequate sleep"
-      ],
-      tip: "Rest days are successful training days too."
-    }
-  ];
+
+const weeklyActivities = [
+  {
+    type: "MOVEMENT",
+    name: "Comfortable full-body movement",
+    description: "Begin with gentle movements and comfortable mobility.",
+    tasks: [
+      "5 minutes of easy warm-up",
+      "Gentle arm and shoulder mobility",
+      "Comfortable walking",
+      "Gentle cool-down"
+    ],
+    tip: "Focus on comfortable movement rather than speed."
+  },
+  {
+    type: "STRENGTH",
+    name: "Basic strength and coordination",
+    description: "Practice controlled, beginner-friendly movements.",
+    tasks: [
+      "Gentle warm-up",
+      "Wall push-ups at a comfortable level",
+      "Controlled chair squats if comfortable",
+      "Easy balance practice",
+      "Cool-down"
+    ],
+    tip: "Maintain good technique and take breaks when needed."
+  },
+  {
+    type: "RECOVERY",
+    name: "Mobility and recovery",
+    description: "Give your body time to recover.",
+    tasks: [
+      "Gentle walking",
+      "Easy shoulder mobility",
+      "Comfortable hip mobility",
+      "Relaxed breathing"
+    ],
+    tip: "Recovery is an important part of training."
+  },
+  {
+    type: "KARATE",
+    name: "Karate fundamentals",
+    description: "Focus on technical quality under instructor guidance.",
+    tasks: [
+      "Practice basic stances",
+      "Review kihon fundamentals",
+      "Practice controlled footwork",
+      "Review one familiar kata with your instructor"
+    ],
+    tip: "Follow your instructor's guidance and avoid unnecessary extra intensity."
+  },
+  {
+    type: "KARATE",
+    name: "Karate skill review",
+    description: "Review familiar skills in a controlled training environment.",
+    tasks: [
+      "Warm-up",
+      "Review familiar kihon",
+      "Practice kata with attention to form",
+      "Review technique with your instructor"
+    ],
+    tip: "Avoid adding extra intensity when you already have karate classes."
+  },
+  {
+    type: "REST",
+    name: "Rest and recovery day",
+    description: "Take a break from structured training.",
+    tasks: [
+      "Allow time for recovery",
+      "Enjoy normal daily activities",
+      "Stay comfortably hydrated",
+      "Get adequate sleep"
+    ],
+    tip: "Rest days are successful training days too."
+  }
+];
+
 
   const elements = {
     selector: document.getElementById("planSelector"),
