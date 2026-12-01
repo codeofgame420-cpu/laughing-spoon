@@ -1538,3 +1538,245 @@ footer span {
   line-height: 1.5;
 }
 
+/* ==========================================
+   ANIMATED EXERCISE LIBRARY
+========================================== */
+
+.exercise-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.exercise-toolbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0c1422;
+  color: var(--text);
+  outline: none;
+}
+
+.exercise-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.exercise-filter {
+  padding: 9px 15px;
+  background: #151f31;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.exercise-filter.active {
+  background: #332c56;
+  color: white;
+  border-color: var(--purple);
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.exercise-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s;
+}
+
+.exercise-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+}
+
+.exercise-animation {
+  height: 175px;
+  background: linear-gradient(135deg, #252347, #17344b);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-figure {
+  font-size: 65px;
+  display: inline-block;
+  transform-origin: center;
+  animation: motionIdle 1.8s ease-in-out infinite;
+}
+
+.animation-label {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #b9aaff;
+  background: #101827bb;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.exercise-card-content {
+  padding: 17px;
+}
+
+.exercise-category {
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.exercise-card h3 {
+  font: 600 16px 'Space Grotesk';
+  margin: 9px 0;
+}
+
+.exercise-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 38px;
+}
+
+.exercise-duration {
+  color: var(--green);
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.motion-toggle {
+  width: 100%;
+}
+
+/* Individual movement animations */
+
+@keyframes motionIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.jumping {
+  animation: jumpingMotion 1s ease-in-out infinite;
+}
+
+@keyframes jumpingMotion {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.18) translateY(-18px); }
+}
+
+.squat {
+  animation: squatMotion 1.8s ease-in-out infinite;
+}
+
+@keyframes squatMotion {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(16px) scale(.88); }
+}
+
+.pushup {
+  animation: pushupMotion 1.5s ease-in-out infinite;
+}
+
+@keyframes pushupMotion {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-20deg) translateY(8px); }
+}
+
+.knees, .march, .walk {
+  animation: runningMotion .65s ease-in-out infinite alternate;
+}
+
+@keyframes runningMotion {
+  from { transform: translateY(8px) rotate(-8deg); }
+  to { transform: translateY(-10px) rotate(8deg); }
+}
+
+.arms, .guard {
+  animation: armsMotion 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes armsMotion {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(20deg); }
+}
+
+.stretch, .side {
+  animation: stretchMotion 2s ease-in-out infinite alternate;
+}
+
+@keyframes stretchMotion {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+.karate {
+  animation: karateMotion 1.6s ease-in-out infinite;
+}
+
+@keyframes karateMotion {
+  0%, 100% { transform: translateX(-8px) scale(1); }
+  50% { transform: translateX(8px) scale(1.08); }
+}
+
+.breathing {
+  animation: breathingMotion 3s ease-in-out infinite;
+}
+
+@keyframes breathingMotion {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* Animation controls */
+
+.motion-paused,
+.animations-paused .motion-figure {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 1100px) {
+  .exercise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .exercise-toolbar button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-figure {
+    animation: none !important;
+  }
+
+  .exercise-card {
+    transition: none;
+  }
+}
+
