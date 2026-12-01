@@ -982,6 +982,323 @@ const weeklyActivities = [
 
 })();
 
+/* ==========================================
+   FITTRACK - ANIMATED EXERCISE LIBRARY
+========================================== */
+
+(function initializeExerciseLibrary() {
+
+  const grid = document.getElementById("exerciseGrid");
+  const search = document.getElementById("exerciseSearch");
+  const filters = document.getElementById("exerciseFilters");
+  const pauseButton = document.getElementById("pauseAnimations");
+
+  // Stop safely if Exercise Library HTML is missing
+  if (!grid || !search || !filters || !pauseButton) {
+    console.warn("FitTrack: Exercise Library HTML elements are missing.");
+    return;
+  }
+
+  // Prevent duplicate initialization
+  if (grid.dataset.initialized === "true") return;
+  grid.dataset.initialized = "true";
+
+  const exercises = [
+    {
+      name: "Marching in Place",
+      category: "Warm-up",
+      description: "A gentle movement to prepare your body for exercise.",
+      duration: "2 minutes",
+      icon: "🚶",
+      animation: "march",
+      label: "Marching movement",
+      tip: "Keep your movement comfortable."
+    },
+    {
+      name: "Arm Circles",
+      category: "Warm-up",
+      description: "Move your arms gently in controlled circles.",
+      duration: "1 minute",
+      icon: "🙆",
+      animation: "arms",
+      label: "Arm movement",
+      tip: "Use a comfortable range of motion."
+    },
+    {
+      name: "Controlled Chair Squats",
+      category: "Strength",
+      description: "Practice controlled sitting and standing movements.",
+      duration: "1 minute",
+      icon: "🧍",
+      animation: "squat",
+      label: "Squat movement",
+      tip: "Use a stable chair and move comfortably."
+    },
+    {
+      name: "Wall Push-ups",
+      category: "Strength",
+      description: "A beginner-friendly upper-body movement.",
+      duration: "1 minute",
+      icon: "💪",
+      animation: "pushup",
+      label: "Push-up movement",
+      tip: "Keep your movements controlled."
+    },
+    {
+      name: "Shoulder Mobility",
+      category: "Mobility",
+      description: "Practice gentle shoulder movements.",
+      duration: "1 minute",
+      icon: "🙋",
+      animation: "stretch",
+      label: "Shoulder movement",
+      tip: "Avoid forcing your shoulders."
+    },
+    {
+      name: "Side Stretch",
+      category: "Mobility",
+      description: "Gently stretch each side of your body.",
+      duration: "1 minute",
+      icon: "🧘",
+      animation: "side",
+      label: "Side stretch",
+      tip: "Stretch only as far as feels comfortable."
+    },
+    {
+      name: "Karate Guard Stance",
+      category: "Karate",
+      description: "Review your familiar guard position.",
+      duration: "1 minute",
+      icon: "🥋",
+      animation: "guard",
+      label: "Guard position",
+      tip: "Follow your karate instructor's guidance."
+    },
+    {
+      name: "Karate Movement",
+      category: "Karate",
+      description: "Review familiar karate movements with control.",
+      duration: "2 minutes",
+      icon: "🥋",
+      animation: "karate",
+      label: "Karate movement",
+      tip: "Focus on technique rather than speed."
+    },
+    {
+      name: "Gentle Walking",
+      category: "Recovery",
+      description: "Enjoy relaxed movement during recovery.",
+      duration: "3 minutes",
+      icon: "🚶",
+      animation: "walk",
+      label: "Walking movement",
+      tip: "Keep a comfortable pace."
+    },
+    {
+      name: "Relaxed Breathing",
+      category: "Recovery",
+      description: "Take a quiet moment to relax and recover.",
+      duration: "1 minute",
+      icon: "🌿",
+      animation: "breathing",
+      label: "Breathing movement",
+      tip: "Breathe naturally without forcing it."
+    }
+  ];
+
+  let activeFilter = "All";
+  let paused = false;
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+  }
+
+  function renderExercises() {
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = exercises.filter(exercise => {
+      const matchesCategory =
+        activeFilter === "All" ||
+        exercise.category === activeFilter;
+
+      const matchesSearch = (
+        exercise.name + " " +
+        exercise.category + " " +
+        exercise.description
+      ).toLowerCase().includes(query);
+
+      return matchesCategory && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const empty = createElement(
+        "p",
+        "diet-empty",
+        "No exercises found. Try another search."
+      );
+
+      grid.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(exercise => {
+
+      const card = createElement("article", "exercise-card");
+
+      const animationBox = createElement(
+        "div",
+        "exercise-animation"
+      );
+
+      const figure = createElement(
+        "span",
+        "motion-figure " + exercise.animation,
+        exercise.icon
+      );
+
+      const animationLabel = createElement(
+        "span",
+        "animation-label",
+        exercise.label
+      );
+
+      if (paused) {
+        figure.classList.add("motion-paused");
+      }
+
+      animationBox.append(figure, animationLabel);
+
+      const content = createElement(
+        "div",
+        "exercise-card-content"
+      );
+
+      const category = createElement(
+        "span",
+        "exercise-category",
+        exercise.category
+      );
+
+      const heading = createElement(
+        "h3",
+        "",
+        exercise.name
+      );
+
+      const description = createElement(
+        "p",
+        "",
+        exercise.description
+      );
+
+      const duration = createElement(
+        "span",
+        "exercise-duration",
+        "⏱ " + exercise.duration
+      );
+
+      const tip = createElement(
+        "p",
+        "exercise-tip",
+        "Tip: " + exercise.tip
+      );
+
+      const toggle = createElement(
+        "button",
+        "secondary motion-toggle",
+        paused ? "Resume this animation" : "Pause this animation"
+      );
+
+      toggle.type = "button";
+      toggle.dataset.motionToggle = "true";
+
+      content.append(
+        category,
+        heading,
+        description,
+        duration,
+        tip,
+        toggle
+      );
+
+      card.append(animationBox, content);
+      grid.appendChild(card);
+    });
+  }
+
+  // Search exercises
+  search.addEventListener("input", renderExercises);
+
+  // Filter exercises
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+
+    if (!button) return;
+
+    activeFilter = button.dataset.filter;
+
+    filters.querySelectorAll("[data-filter]").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderExercises();
+  });
+
+  // Pause or resume individual animations
+  grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-motion-toggle]");
+
+    if (!button) return;
+
+    const card = button.closest(".exercise-card");
+    const figure = card?.querySelector(".motion-figure");
+
+    if (!figure) return;
+
+    const isPaused = figure.classList.toggle("motion-paused");
+
+    button.textContent = isPaused
+      ? "Resume this animation"
+      : "Pause this animation";
+  });
+
+  // Pause or resume all animations
+  pauseButton.addEventListener("click", () => {
+    paused = !paused;
+
+    grid.classList.toggle("animations-paused", paused);
+
+    grid.querySelectorAll(".motion-figure").forEach(figure => {
+      figure.classList.toggle("motion-paused", paused);
+    });
+
+    grid.querySelectorAll("[data-motion-toggle]").forEach(button => {
+      button.textContent = paused
+        ? "Resume this animation"
+        : "Pause this animation";
+    });
+
+    pauseButton.textContent = paused
+      ? "Resume animations"
+      : "Pause animations";
+
+    pauseButton.setAttribute("aria-pressed", String(paused));
+  });
+
+  // Initial display
+  renderExercises();
+
+  console.log("FitTrack Exercise Library initialized successfully.");
+
+})();
+
 
 
 
