@@ -616,5 +616,383 @@ document.getElementById("resetWater")?.addEventListener("click", () => {
 // Initial update
 updateWater();
 
+/* ==========================================
+   FITTRACK - COMPLETE TRAINING PLANS SYSTEM
+========================================== */
+
+(function initializeTrainingPlans() {
+
+  const STORAGE_KEY = "fittrack_trainingPlans_v1";
+
+  const planInfo = {
+    7: {
+      eyebrow: "7-DAY STARTER",
+      title: "Build a steady routine"
+    },
+    15: {
+      eyebrow: "15-DAY PROGRESS",
+      title: "Build consistency and coordination"
+    },
+    30: {
+      eyebrow: "30-DAY DEVELOPMENT",
+      title: "Develop balanced fitness habits"
+    }
+  };
+
+  // Balanced weekly schedule with recovery days
+  const weeklyActivities = [
+    {
+      type: "MOVEMENT",
+      name: "Comfortable full-body movement",
+      description: "Begin with gentle movements and comfortable mobility.",
+      tasks: [
+        "5 minutes of easy warm-up",
+        "Gentle arm and shoulder mobility",
+        "Comfortable walking",
+        "Gentle cool-down"
+      ],
+      tip: "Focus on comfortable movement rather than speed."
+    },
+    {
+      type: "STRENGTH",
+      name: "Basic strength and coordination",
+      description: "Practice controlled, beginner-friendly movements.",
+      tasks: [
+        "Gentle warm-up",
+        "Wall push-ups at a comfortable level",
+        "Controlled chair squats if comfortable",
+        "Easy balance practice",
+        "Cool-down"
+      ],
+      tip: "Maintain good technique and take breaks when needed."
+    },
+    {
+      type: "RECOVERY",
+      name: "Mobility and recovery",
+      description: "Give your body time to recover.",
+      tasks: [
+        "Gentle walking",
+        "Easy shoulder mobility",
+        "Comfortable hip mobility",
+        "Relaxed breathing"
+      ],
+      tip: "Recovery is an important part of training."
+    },
+    {
+      type: "KARATE",
+      name: "Karate fundamentals",
+      description: "Focus on technical quality under instructor guidance.",
+      tasks: [
+        "Practice basic stances",
+        "Review kihon fundamentals",
+        "Practice controlled footwork",
+        "Review one familiar kata with your instructor"
+      ],
+      tip: "Follow your karate instructor's guidance."
+    },
+    {
+      type: "CARDIO",
+      name: "Light cardio and coordination",
+      description: "Enjoy comfortable aerobic movement.",
+      tasks: [
+        "Easy walking",
+        "Gentle marching",
+        "Simple coordination activities",
+        "Relaxed cool-down"
+      ],
+      tip: "Choose a pace where you can still speak comfortably."
+    },
+    {
+      type: "KARATE",
+      name: "Karate skill review",
+      description: "Review familiar skills in a controlled training environment.",
+      tasks: [
+        "Warm-up",
+        "Review familiar kihon",
+        "Practice kata with attention to form",
+        "Review technique with your instructor"
+      ],
+      tip: "Avoid adding extra intensity when you already have karate classes."
+    },
+    {
+      type: "REST",
+      name: "Rest and recovery day",
+      description: "Take a break from structured training.",
+      tasks: [
+        "Allow time for recovery",
+        "Enjoy normal daily activities",
+        "Stay comfortably hydrated",
+        "Get adequate sleep"
+      ],
+      tip: "Rest days are successful training days too."
+    }
+  ];
+
+  const elements = {
+    selector: document.getElementById("planSelector"),
+    eyebrow: document.getElementById("planEyebrow"),
+    title: document.getElementById("planTitle"),
+    progressText: document.getElementById("planProgressText"),
+    progress: document.getElementById("planProgress"),
+    previous: document.getElementById("prevDay"),
+    next: document.getElementById("nextDay"),
+    dayLabel: document.getElementById("dayLabel"),
+    dayNumber: document.getElementById("dayNumber"),
+    dayType: document.getElementById("dayType"),
+    dayName: document.getElementById("dayName"),
+    description: document.getElementById("dayDescription"),
+    tasks: document.getElementById("dayTasks"),
+    tip: document.getElementById("dayTip"),
+    complete: document.getElementById("completeDay"),
+    dots: document.getElementById("dayDots"),
+    statPlan: document.getElementById("statPlan"),
+    statLabel: document.getElementById("statPlanLabel")
+  };
+
+  // Stop safely if the Training Plans HTML is incomplete
+  if (Object.values(elements).some(element => !element)) {
+    console.warn("FitTrack: Training Plans HTML elements are missing.");
+    return;
+  }
+
+  let savedData = {};
+
+  try {
+    savedData = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "{}"
+    );
+  } catch (error) {
+    savedData = {};
+  }
+
+  let selectedDays = [7, 15, 30].includes(Number(savedData.selectedDays))
+    ? Number(savedData.selectedDays)
+    : 7;
+
+  let currentDay = 0;
+
+  function getCompleted(days) {
+    const completed = savedData[days]?.completed;
+
+    return Array.isArray(completed)
+      ? completed.filter(day =>
+          Number.isInteger(day) && day >= 0 && day < days
+        )
+      : [];
+  }
+
+  function saveData() {
+    savedData.selectedDays = selectedDays;
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(savedData)
+      );
+    } catch (error) {
+      console.error("Unable to save training progress:", error);
+    }
+  }
+
+  function getActivity(day) {
+    return weeklyActivities[day % weeklyActivities.length];
+  }
+
+  function updateDashboard() {
+    const completed = getCompleted(selectedDays);
+    const percentage = Math.round(
+      (completed.length / selectedDays) * 100
+    );
+
+    elements.statPlan.textContent = percentage + "%";
+
+    elements.statLabel.textContent =
+      completed.length + " / " + selectedDays + " days completed";
+  }
+
+  function renderDots() {
+    const completed = getCompleted(selectedDays);
+
+    elements.dots.innerHTML = "";
+
+    for (let i = 0; i < selectedDays; i++) {
+      const dot = document.createElement("button");
+
+      dot.type = "button";
+      dot.className = "day-dot";
+
+      if (completed.includes(i)) {
+        dot.classList.add("completed");
+      }
+
+      if (i === currentDay) {
+        dot.classList.add("active");
+      }
+
+      dot.textContent = i + 1;
+      dot.setAttribute("aria-label", "Go to day " + (i + 1));
+      dot.dataset.dayIndex = i;
+
+      elements.dots.appendChild(dot);
+    }
+  }
+
+  function renderPlan() {
+    const info = planInfo[selectedDays];
+    const completed = getCompleted(selectedDays);
+    const activity = getActivity(currentDay);
+
+    const percentage = Math.round(
+      (completed.length / selectedDays) * 100
+    );
+
+    // Plan heading
+    elements.eyebrow.textContent = info.eyebrow;
+    elements.title.textContent = info.title;
+
+    // Progress
+    elements.progressText.textContent =
+      completed.length + " / " + selectedDays + " completed";
+
+    elements.progress.style.width = percentage + "%";
+
+    elements.progress.setAttribute(
+      "aria-valuenow",
+      percentage
+    );
+
+    // Day information
+    elements.dayLabel.textContent =
+      "Day " + (currentDay + 1) + " of " + selectedDays;
+
+    elements.dayNumber.textContent =
+      String(currentDay + 1).padStart(2, "0");
+
+    elements.dayType.textContent = activity.type;
+    elements.dayName.textContent = activity.name;
+    elements.description.textContent = activity.description;
+    elements.tip.textContent = activity.tip;
+
+    // Workout tasks
+    elements.tasks.innerHTML = "";
+
+    activity.tasks.forEach(task => {
+      const li = document.createElement("li");
+      li.textContent = task;
+      elements.tasks.appendChild(li);
+    });
+
+    // Previous and next buttons
+    elements.previous.disabled = currentDay === 0;
+    elements.next.disabled = currentDay === selectedDays - 1;
+
+    // Completion button
+    const isCompleted = completed.includes(currentDay);
+
+    elements.complete.textContent = isCompleted
+      ? "✓ Day completed"
+      : "Mark day complete";
+
+    elements.complete.classList.toggle(
+      "completed",
+      isCompleted
+    );
+
+    renderDots();
+    updateDashboard();
+  }
+
+  // Change plan duration
+  elements.selector.addEventListener("click", event => {
+    const button = event.target.closest("[data-days]");
+
+    if (!button) return;
+
+    const days = Number(button.dataset.days);
+
+    if (!planInfo[days]) return;
+
+    selectedDays = days;
+    currentDay = 0;
+
+    elements.selector.querySelectorAll("[data-days]").forEach(item => {
+      item.classList.toggle(
+        "active",
+        Number(item.dataset.days) === days
+      );
+    });
+
+    saveData();
+    renderPlan();
+  });
+
+  // Previous day
+  elements.previous.addEventListener("click", () => {
+    if (currentDay > 0) {
+      currentDay--;
+      renderPlan();
+    }
+  });
+
+  // Next day
+  elements.next.addEventListener("click", () => {
+    if (currentDay < selectedDays - 1) {
+      currentDay++;
+      renderPlan();
+    }
+  });
+
+  // Mark current day completed
+  elements.complete.addEventListener("click", () => {
+
+    const completed = getCompleted(selectedDays);
+
+    if (completed.includes(currentDay)) return;
+
+    completed.push(currentDay);
+
+    if (!savedData[selectedDays]) {
+      savedData[selectedDays] = {};
+    }
+
+    savedData[selectedDays].completed = completed;
+
+    saveData();
+    renderPlan();
+
+    if (typeof toast === "function") {
+      toast("Day " + (currentDay + 1) + " completed!");
+    }
+  });
+
+  // Select a day using the progress dots
+  elements.dots.addEventListener("click", event => {
+    const dot = event.target.closest("[data-day-index]");
+
+    if (!dot) return;
+
+    const index = Number(dot.dataset.dayIndex);
+
+    if (index < 0 || index >= selectedDays) return;
+
+    currentDay = index;
+    renderPlan();
+  });
+
+  // Restore previously selected plan
+  elements.selector.querySelectorAll("[data-days]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.days) === selectedDays
+    );
+  });
+
+  renderPlan();
+
+  console.log("FitTrack Training Plans initialized successfully.");
+
+})();
+
+
 
 
