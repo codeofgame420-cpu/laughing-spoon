@@ -1469,3 +1469,72 @@ footer span {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================
+   FITTRACK - TRAINING PLAN INDICATORS
+========================================== */
+
+.day-dot {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+  margin: 4px;
+  transition: 0.25s ease;
+}
+
+.day-dot.active {
+  border-color: #8b7cff;
+  background: #6555db;
+  color: white;
+  transform: scale(1.12);
+}
+
+.day-dot.completed {
+  background: #167b58;
+  border-color: #20b981;
+  color: white;
+}
+
+.day-dot.completed.active {
+  outline: 2px solid #8b7cff;
+  outline-offset: 2px;
+}
+
+.day-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 22px;
+}
+
+#completeDay.completed {
+  background: #167b58;
+}
+
+#prevDay:disabled,
+#nextDay:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.day-card {
+  transition: opacity 0.2s ease;
+}
+
+.progress-fill {
+  transition: width 0.4s ease;
+}
+
+.plan-option {
+  cursor: pointer;
+}
+
+#dayTasks li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
