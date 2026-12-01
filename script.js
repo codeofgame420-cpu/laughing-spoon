@@ -548,5 +548,73 @@ if (ftBmiForm) {
       "BMI is a screening measure. For teenagers, interpretation depends on age and sex-specific growth charts.";
   });
 }
+// =====================================
+// FITTRACK - WATER INTAKE TRACKER
+// =====================================
+
+let waterCount = Number(localStorage.getItem("fittrackWater")) || 0;
+
+let waterDate = localStorage.getItem("fittrackWaterDate");
+let today = new Date().toLocaleDateString("en-CA");
+
+if (waterDate !== today) {
+    waterCount = 0;
+    localStorage.setItem("fittrackWater", "0");
+    localStorage.setItem("fittrackWaterDate", today);
+}
+
+function updateWater() {
+    const waterFill = document.getElementById("waterFill");
+    const waterBig = document.getElementById("waterBig");
+    const waterNumber = document.getElementById("waterNumber");
+    const waterMessage = document.getElementById("waterMessage");
+    const statWater = document.getElementById("statWater");
+
+    if (!waterFill) return;
+
+    const percentage = Math.min((waterCount / 8) * 100, 100);
+
+    waterFill.style.height = percentage + "%";
+    waterBig.textContent = waterCount;
+    waterNumber.textContent = waterCount;
+
+    if (statWater) {
+        statWater.innerHTML = `${waterCount} <em>glasses</em>`;
+    }
+
+    if (waterMessage) {
+        waterMessage.textContent =
+            waterCount === 0
+                ? "Start logging your water intake."
+                : `${waterCount} glasses recorded today.`;
+    }
+
+    localStorage.setItem("fittrackWater", waterCount);
+    localStorage.setItem("fittrackWaterDate", today);
+}
+
+// Add water
+document.getElementById("addWater")?.addEventListener("click", () => {
+    waterCount++;
+    updateWater();
+});
+
+// Remove water
+document.getElementById("removeWater")?.addEventListener("click", () => {
+    if (waterCount > 0) {
+        waterCount--;
+        updateWater();
+    }
+});
+
+// Reset water
+document.getElementById("resetWater")?.addEventListener("click", () => {
+    waterCount = 0;
+    updateWater();
+});
+
+// Initial update
+updateWater();
+
 
 
