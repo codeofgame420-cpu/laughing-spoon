@@ -1301,4 +1301,310 @@ const weeklyActivities = [
 
 
 
+/* ==========================================
+   FITTRACK - AUTOMATIC FOOTSTEPS TRACKER
+========================================== */
+
+(() => {
+  "use strict";
+
+  const GOAL = 10000;
+  const STRIDE_LENGTH = 0.70; // Estimated metres per step
+  const STORAGE_KEY = "fittrack_step_history_v1";
+
+  const $ = id => document.getElementById(id);
+
+  const elements = {
+    count: $("stepsCount"),
+    progress: $("stepsProgress"),
+    circle: $("stepsCircle"),
+    progressText: $("stepsProgressText"),
+    remaining: $("stepsRemaining"),
+    distance: $("stepsDistance"),
+    activeTime: $("stepsActiveTime"),
+    history: $("stepsWeeklyHistory"),
+    status: $("stepsStatus"),
+    start: $("stepsStartBtn"),
+    pause: $("stepsPauseBtn"),
+    reset: $("stepsResetBtn")
+  };
+
+  // Stop if the tracker HTML is not present.
+  if (Object.values(elements).some(el => !el)) {
+    console.warn("FitTrack Steps Tracker: HTML elements not found.");
+    return;
+  }
+
+  let tracking = false;
+  let todaySteps = 0;
+  let lastStepTime = 0;
+  let baseline = null;
+  let aboveThreshold = false;
+  let currentDate = getDateKey();
+
+  function getDateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  function getHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveHistory() {
+    const history = getHistory();
+    history[currentDate] = todaySteps;
+
+    // Keep the most recent 90 days.
+    const keys = Object.keys(history).sort();
+    keys.slice(0, Math.max(0, keys.length - 90))
+      .forEach(key => delete history[key]);
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch (error) {
+      console.warn("Could not save step history.", error);
+    }
+  }
+
+  function checkNewDay() {
+    const newDate = getDateKey();
+
+    if (newDate !== currentDate) {
+      saveHistory();
+      currentDate = newDate;
+      todaySteps = getHistory()[currentDate] || 0;
+      updateDisplay();
+    }
+  }
+
+  function updateDisplay() {
+    const percentage = Math.min((todaySteps / GOAL) * 100, 100);
+    const remaining = Math.max(GOAL - todaySteps, 0);
+    const distance = (todaySteps * STRIDE_LENGTH) / 1000;
+
+    elements.count.textContent = todaySteps.toLocaleString("en-IN");
+
+    elements.progress.style.width = percentage + "%";
+
+    elements.circle.style.background =
+      `conic-gradient(#22c55e ${percentage * 3.6}deg, #253147 0deg)`;
+
+    elements.remaining.textContent =
+      remaining.toLocaleString("en-IN") + " steps remaining";
+
+    elements.progressText.textContent =
+      percentage >= 100 ? "Daily goal completed! 🎉" :
+      percentage >= 50 ? "Great progress! Keep going!" :
+      "Let's get moving!";
+
+    elements.distance.textContent = distance.toFixed(2) + " km";
+
+    // Approximation based on an assumed 100 steps per minute.
+    elements.activeTime.textContent =
+      Math.round(todaySteps / 100) + " min";
+
+    renderWeeklyHistory();
+  }
+
+  function renderWeeklyHistory() {
+    const history = getHistory();
+    let html = "";
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+
+      const key = getDateKey(date);
+      const value = key === currentDate
+        ? todaySteps
+        : (history[key] || 0);
+
+      const percentage = Math.min((value / GOAL) * 100, 100);
+
+      const day = date.toLocaleDateString("en-IN", {
+        weekday: "short"
+      });
+
+      html += `
+        <div class="steps-day-row">
+          <span class="steps-day-name">${day}</span>
+          <div class="steps-day-bar">
+            <div class="steps-day-bar-fill"
+                 style="width:${percentage}%"></div>
+          </div>
+          <span class="steps-day-value">
+            ${value.toLocaleString("en-IN")}
+          </span>
+        </div>
+      `;
+    }
+
+    elements.history.innerHTML = html;
+  }
+
+  function countStep(event) {
+    if (!tracking) return;
+
+    checkNewDay();
+
+    let acceleration = event.acceleration;
+
+    let magnitude;
+
+    if (
+      acceleration &&
+      acceleration.x !== null &&
+      acceleration.y !== null &&
+      acceleration.z !== null
+    ) {
+      magnitude = Math.sqrt(
+        acceleration.x ** 2 +
+        acceleration.y ** 2 +
+        acceleration.z ** 2
+      );
+    } else {
+      acceleration = event.accelerationIncludingGravity;
+
+      if (!acceleration) return;
+
+      const x = acceleration.x || 0;
+      const y = acceleration.y || 0;
+      const z = acceleration.z || 0;
+
+      magnitude = Math.sqrt(x * x + y * y + z * z);
+    }
+
+    if (!Number.isFinite(magnitude)) return;
+
+    // Learn the normal acceleration level.
+    if (baseline === null) {
+      baseline = magnitude;
+      return;
+    }
+
+    const difference = Math.abs(magnitude - baseline);
+
+    baseline = baseline * 0.92 + magnitude * 0.08;
+
+    // Detect a movement peak.
+    if (difference > 1.8 && !aboveThreshold) {
+      aboveThreshold = true;
+
+      const now = Date.now();
+
+      // Prevent multiple counts for the same movement.
+      if (now - lastStepTime >= 300) {
+        lastStepTime = now;
+        todaySteps++;
+
+        saveHistory();
+        updateDisplay();
+      }
+    }
+
+    if (difference < 0.8) {
+      aboveThreshold = false;
+    }
+  }
+
+  async function startTracking() {
+    if (tracking) return;
+
+    checkNewDay();
+
+    if (!window.isSecureContext) {
+      elements.status.textContent =
+        "Please open FitTrack using HTTPS to access motion sensors.";
+      return;
+    }
+
+    if (!("DeviceMotionEvent" in window)) {
+      elements.status.textContent =
+        "This browser does not support motion sensors. Try another browser.";
+      return;
+    }
+
+    // Some browsers, especially iOS Safari, require permission.
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      try {
+        const permission =
+          await DeviceMotionEvent.requestPermission();
+
+        if (permission !== "granted") {
+          elements.status.textContent =
+            "Motion permission was not granted. Check browser settings.";
+          return;
+        }
+      } catch (error) {
+        elements.status.textContent =
+          "Could not access motion sensors: " + error.message;
+        return;
+      }
+    }
+
+    tracking = true;
+    baseline = null;
+    aboveThreshold = false;
+
+    window.addEventListener("devicemotion", countStep);
+
+    elements.start.disabled = true;
+    elements.pause.disabled = false;
+
+    elements.status.textContent =
+      "🟢 Tracking active. Walk with your phone to count steps.";
+  }
+
+  function pauseTracking() {
+    tracking = false;
+
+    window.removeEventListener("devicemotion", countStep);
+
+    elements.start.disabled = false;
+    elements.pause.disabled = true;
+
+    elements.status.textContent =
+      "⏸ Tracking paused. Your progress is saved.";
+  }
+
+  function resetToday() {
+    if (!confirm("Reset today's step count?")) return;
+
+    checkNewDay();
+
+    todaySteps = 0;
+    lastStepTime = 0;
+
+    saveHistory();
+    updateDisplay();
+
+    elements.status.textContent =
+      "Today's step count has been reset.";
+  }
+
+  elements.start.addEventListener("click", startTracking);
+  elements.pause.addEventListener("click", pauseTracking);
+  elements.reset.addEventListener("click", resetToday);
+
+  // Restore today's saved progress.
+  todaySteps = getHistory()[currentDate] || 0;
+
+  updateDisplay();
+
+  // Recheck date when the user returns to the page.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkNewDay();
+  });
+
+  console.log("FitTrack Footsteps Tracker initialized!");
+})();
+
 
