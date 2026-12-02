@@ -1780,3 +1780,312 @@ footer span {
   }
 }
 
+
+/* =====================================
+   FITTRACK - FOOTSTEPS TRACKER
+===================================== */
+
+.steps-section {
+  width: 100%;
+  max-width: 950px;
+  margin: 30px auto;
+  color: #edf2fb;
+  font-family: inherit;
+}
+
+.steps-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.steps-tag {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.steps-heading h2 {
+  margin: 7px 0;
+  font-size: 25px;
+}
+
+.steps-heading p,
+.steps-history-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.steps-foot-icon {
+  font-size: 40px;
+}
+
+.steps-main-card,
+.steps-stat-card,
+.steps-history-card,
+.steps-info {
+  background: #111827;
+  border: 1px solid #253147;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.steps-main-card {
+  text-align: center;
+}
+
+.steps-circle {
+  width: 190px;
+  height: 190px;
+  margin: 10px auto 22px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: conic-gradient(
+    #38bdf8 0deg,
+    #253147 0deg
+  );
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+.steps-circle::before {
+  content: "";
+  position: absolute;
+  width: 166px;
+  height: 166px;
+  background: #111827;
+  border-radius: 50%;
+}
+
+.steps-circle-content {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.steps-shoe {
+  font-size: 27px;
+}
+
+.steps-circle-content h2 {
+  font-size: 35px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.steps-circle-content span:last-child {
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.steps-main-card > h3 {
+  margin: 8px 0;
+}
+
+.steps-main-card > p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.steps-progress-track {
+  height: 11px;
+  background: #253147;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0 10px;
+}
+
+.steps-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  transition: width 0.5s ease;
+}
+
+.steps-goal-row {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.steps-goal-row strong {
+  color: #edf2fb;
+}
+
+.steps-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+
+.steps-controls button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.steps-start-btn {
+  background: #0284c7;
+  color: white;
+}
+
+.steps-pause-btn {
+  background: #253147;
+  color: white;
+}
+
+.steps-reset-btn {
+  background: #3b2430;
+  color: #fca5a5;
+}
+
+.steps-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.steps-status {
+  margin-top: 17px;
+  font-size: 12px;
+  color: #38bdf8 !important;
+}
+
+.steps-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.steps-stat-card {
+  margin: 0 0 16px;
+}
+
+.steps-stat-card > span {
+  font-size: 25px;
+}
+
+.steps-stat-card p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.steps-stat-card h3 {
+  font-size: 21px;
+  margin-bottom: 0;
+}
+
+.steps-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.steps-history-heading h3 {
+  margin: 0;
+}
+
+.steps-history-heading > span {
+  font-size: 25px;
+}
+
+.steps-weekly-history {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.steps-day-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 65px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.steps-day-name {
+  color: #94a3b8;
+}
+
+.steps-day-bar {
+  height: 9px;
+  background: #253147;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.steps-day-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+.steps-day-value {
+  text-align: right;
+  font-weight: 700;
+}
+
+.steps-info {
+  background: #102436;
+  border-color: #164e63;
+}
+
+.steps-info strong {
+  color: #38bdf8;
+}
+
+.steps-info p {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+@media(max-width: 500px) {
+  .steps-section {
+    padding: 0 12px;
+  }
+
+  .steps-heading h2 {
+    font-size: 21px;
+  }
+
+  .steps-circle {
+    width: 170px;
+    height: 170px;
+  }
+
+  .steps-circle::before {
+    width: 148px;
+    height: 148px;
+  }
+
+  .steps-controls button {
+    padding: 11px 13px;
+  }
+
+  .steps-stats-grid {
+    gap: 9px;
+  }
+
+  .steps-stat-card {
+    padding: 15px;
+  }
+}
