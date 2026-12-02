@@ -1433,6 +1433,22 @@ const weeklyActivities = [
       const day = date.toLocaleDateString("en-IN", {
         weekday: "short"
       });
+       // Update dashboard footsteps widget
+const homeCount = document.getElementById("homeStepsCount");
+const homeProgress = document.getElementById("homeStepsProgress");
+const homeDistance = document.getElementById("homeStepsDistance");
+
+if (homeCount) {
+  homeCount.textContent = todaySteps.toLocaleString("en-IN");
+}
+
+if (homeProgress) {
+  homeProgress.style.width = percentage + "%";
+}
+
+if (homeDistance) {
+  homeDistance.textContent = distance.toFixed(2) + " km";
+}
 
       html += `
         <div class="steps-day-row">
