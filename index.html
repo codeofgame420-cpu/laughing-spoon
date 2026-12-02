@@ -186,6 +186,101 @@
 
       </section>
 
+<!-- =====================================
+     FITTRACK - FOOTSTEPS TRACKER
+===================================== -->
+
+<section class="steps-section" id="stepsTracker">
+
+  <div class="steps-heading">
+    <div>
+      <span class="steps-tag">DAILY ACTIVITY</span>
+      <h2>Footsteps Tracker</h2>
+      <p>Track your daily walking activity</p>
+    </div>
+    <div class="steps-foot-icon">👣</div>
+  </div>
+
+  <div class="steps-main-card">
+
+    <div class="steps-circle" id="stepsCircle">
+      <div class="steps-circle-content">
+        <span class="steps-shoe">👟</span>
+        <h2 id="stepsCount">0</h2>
+        <span>STEPS</span>
+      </div>
+    </div>
+
+    <h3 id="stepsProgressText">Let's get moving!</h3>
+    <p id="stepsRemaining">10,000 steps remaining</p>
+
+    <div class="steps-progress-track">
+      <div class="steps-progress-fill" id="stepsProgress"></div>
+    </div>
+
+    <div class="steps-goal-row">
+      <span>Daily goal</span>
+      <strong>10,000 steps</strong>
+    </div>
+
+    <div class="steps-controls">
+      <button id="stepsStartBtn" class="steps-start-btn">
+        ▶ Start Tracking
+      </button>
+      <button id="stepsPauseBtn" class="steps-pause-btn" disabled>
+        ⏸ Pause
+      </button>
+      <button id="stepsResetBtn" class="steps-reset-btn">
+        ↻
+      </button>
+    </div>
+
+    <p class="steps-status" id="stepsStatus">
+      Tracking is currently stopped.
+    </p>
+
+  </div>
+
+  <div class="steps-stats-grid">
+
+    <div class="steps-stat-card">
+      <span>📍</span>
+      <p>Distance</p>
+      <h3 id="stepsDistance">0.00 km</h3>
+    </div>
+
+    <div class="steps-stat-card">
+      <span>⏱️</span>
+      <p>Estimated active time</p>
+      <h3 id="stepsActiveTime">0 min</h3>
+    </div>
+
+  </div>
+
+  <div class="steps-history-card">
+    <div class="steps-history-heading">
+      <div>
+        <h3>Weekly Activity</h3>
+        <p>Your last 7 days</p>
+      </div>
+      <span>📊</span>
+    </div>
+
+    <div id="stepsWeeklyHistory" class="steps-weekly-history">
+      Loading history...
+    </div>
+  </div>
+
+  <div class="steps-info">
+    <strong>💡 Walking tip</strong>
+    <p>
+      Keep your phone securely in a pocket or carry it comfortably
+      while walking. Step detection is an estimate.
+    </p>
+  </div>
+
+</section>
+      
       <!-- WORKOUT TRACKER -->
       <section class="page" id="page-workout">
 
