@@ -383,7 +383,8 @@ document.addEventListener("click", function (event) {
     plans: "Training plans",
     videos: "Exercise library",
     reminders: "Reminders",
-    profile: "Profile"
+    profile: "Profile",
+     steps: "footsteps Tracker",
   };
 
   document.getElementById("pageTitle").textContent =
