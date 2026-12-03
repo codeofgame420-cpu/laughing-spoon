@@ -1836,4 +1836,71 @@ if (homeDistance) {
   console.log("FitTrack Footsteps Tracker initialized!");
 })();
 
+/* =====================================
+   FITTRACK - NAVIGATION FIX
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const nav = document.getElementById("nav");
+  const navButtons = document.querySelectorAll(".nav-link");
+  const pages = document.querySelectorAll(".page");
+  const pageTitle = document.getElementById("pageTitle");
+
+  function showPage(pageName) {
+
+    const targetPage = document.getElementById("page-" + pageName);
+
+    if (!targetPage) {
+      console.error("FitTrack page not found:", "page-" + pageName);
+      return;
+    }
+
+    // Hide all pages
+    pages.forEach(page => {
+      page.classList.remove("active");
+      page.style.display = "none";
+    });
+
+    // Show selected page
+    targetPage.classList.add("active");
+    targetPage.style.display = "block";
+
+    // Update sidebar buttons
+    navButtons.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageName
+      );
+    });
+
+    // Update page heading
+    if (pageTitle) {
+      pageTitle.textContent =
+        pageName.charAt(0).toUpperCase() + pageName.slice(1);
+    }
+
+    // Close mobile sidebar if applicable
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) {
+      sidebar.classList.remove("open");
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  // Sidebar navigation
+  if (nav) {
+    nav.addEventListener("click", event => {
+      const button = event.target.closest(".nav-link");
+
+      if (!button) return;
+
+      event.preventDefault();
+      showPage(button.dataset.page);
+    });
+  }
+
+});
+     
 
