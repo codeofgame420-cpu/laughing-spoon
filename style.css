@@ -2153,3 +2153,235 @@ footer span {
     flex-wrap: wrap;
   }
 }
+/* ==========================================
+   FITTRACK - 2D EXERCISE ANIMATIONS
+========================================== */
+
+.exercise-card {
+  overflow: hidden;
+}
+
+.exercise-animation {
+  min-height: 180px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 45%, #253653, #111827 72%);
+}
+
+.figure-svg {
+  width: 100%;
+  max-width: 240px;
+  height: 170px;
+  overflow: visible;
+}
+
+.figure-shadow {
+  fill: #000;
+  opacity: 0.25;
+}
+
+.figure-head {
+  fill: #f2bd91;
+  stroke: #d99468;
+  stroke-width: 2;
+}
+
+.figure-neck {
+  fill: #f2bd91;
+}
+
+.figure-line {
+  fill: none;
+  stroke: #8b9cff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure-torso {
+  stroke: #a78bfa;
+  stroke-width: 13;
+}
+
+.figure-svg .figure-person {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: figure-idle 2s ease-in-out infinite;
+}
+
+.figure-svg.march .figure-legs {
+  animation: figure-march 0.8s ease-in-out infinite alternate;
+}
+
+.figure-svg.march .figure-arms,
+.figure-svg.walk .figure-arms {
+  animation: figure-swing 0.8s ease-in-out infinite alternate;
+}
+
+.figure-svg.walk .figure-legs {
+  animation: figure-march 1s ease-in-out infinite alternate;
+}
+
+.figure-svg.arms .figure-arms,
+.figure-svg.stretch .figure-arms {
+  animation: figure-raise-arms 2s ease-in-out infinite alternate;
+}
+
+.figure-svg.squat .figure-person {
+  animation: figure-squat 2s ease-in-out infinite;
+}
+
+.figure-svg.squat .figure-legs {
+  animation: figure-bend-legs 2s ease-in-out infinite;
+}
+
+.figure-svg.pushup .figure-person {
+  animation: figure-pushup 2s ease-in-out infinite;
+}
+
+.figure-svg.side .figure-person {
+  animation: figure-side 2.5s ease-in-out infinite alternate;
+}
+
+.figure-svg.guard .figure-arms {
+  animation: figure-guard 2s ease-in-out infinite alternate;
+}
+
+.figure-svg.karate .figure-arms {
+  animation: figure-karate 1.5s ease-in-out infinite alternate;
+}
+
+.figure-svg.karate .figure-legs {
+  animation: figure-karate-legs 1.5s ease-in-out infinite alternate;
+}
+
+.figure-svg.breathing .figure-body {
+  animation: figure-breathe 3s ease-in-out infinite;
+}
+
+@keyframes figure-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes figure-march {
+  from { transform: rotate(-13deg); }
+  to { transform: rotate(13deg); }
+}
+
+@keyframes figure-swing {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+@keyframes figure-raise-arms {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-35deg); }
+}
+
+@keyframes figure-squat {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(13px) scaleY(0.88); }
+}
+
+@keyframes figure-bend-legs {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+@keyframes figure-pushup {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(4deg); }
+}
+
+@keyframes figure-side {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes figure-guard {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes figure-karate {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes figure-karate-legs {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes figure-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.08); }
+}
+
+.animation-label {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #c4b5fd;
+}
+
+.exercise-duration {
+  color: #a5b4fc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exercise-instruction-heading {
+  margin: 16px 0 8px;
+  color: #c4b5fd;
+  font-size: 15px;
+}
+
+.exercise-instructions {
+  padding-left: 22px;
+  margin: 0 0 14px;
+  color: #d1d5db;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.exercise-instructions li {
+  padding-left: 3px;
+  margin-bottom: 5px;
+}
+
+.exercise-tip {
+  padding: 10px;
+  border-radius: 9px;
+  background: rgba(139, 92, 246, 0.10);
+  color: #c4b5fd;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.exercise-motion-toggle {
+  margin-top: 8px;
+}
+
+.exercise-animation.motion-paused *,
+.exercise-animation.motion-paused *::before,
+.exercise-animation.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-svg *,
+  .figure-svg *::before,
+  .figure-svg *::after {
+    animation: none !important;
+  }
+}
