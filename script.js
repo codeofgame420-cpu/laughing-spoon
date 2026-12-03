@@ -1902,5 +1902,98 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+    
+/* ==========================================
+   FITTRACK - COMPLETE NAVIGATION FIX
+========================================== */
+
+(function () {
+
+  function initializeFitTrackNavigation() {
+
+    const allPages = document.querySelectorAll(".page");
+    const allNavButtons = document.querySelectorAll(".nav-link");
+    const pageTitle = document.getElementById("pageTitle");
+
+    function openPage(pageName) {
+
+      const selectedPage = document.getElementById(
+        "page-" + pageName
+      );
+
+      if (!selectedPage) {
+        console.error("Page not found: page-" + pageName);
+        return;
+      }
+
+      // Hide every page
+      allPages.forEach(page => {
+        page.classList.remove("active");
+        page.style.display = "none";
+      });
+
+      // Display selected page
+      selectedPage.classList.add("active");
+      selectedPage.style.display = "block";
+
+      // Update navigation highlight
+      allNavButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
+
+      // Update heading
+      if (pageTitle) {
+        pageTitle.textContent =
+          pageName.charAt(0).toUpperCase() +
+          pageName.slice(1);
+      }
+
+      // Close mobile sidebar
+      const sidebar = document.getElementById("sidebar");
+
+      if (sidebar) {
+        sidebar.classList.remove("open");
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    // Handle sidebar and dashboard buttons
+    document.addEventListener("click", function (event) {
+
+      const button = event.target.closest(
+        ".nav-link, [data-go]"
+      );
+
+      if (!button) return;
+
+      const pageName =
+        button.dataset.page || button.dataset.go;
+
+      if (!pageName) return;
+
+      event.preventDefault();
+      openPage(pageName);
+
+    });
+
+    // Ensure dashboard is initially visible
+    const dashboard = document.getElementById("page-dashboard");
+
+    if (dashboard) {
+      dashboard.classList.add("active");
+      dashboard.style.display = "block";
+    }
+
+    console.log("FitTrack navigation initialized!");
+
+  }
+
+  initializeFitTrackNavigation();
+
+})();
      
 
