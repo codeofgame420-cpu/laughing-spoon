@@ -1149,71 +1149,290 @@ const weeklyActivities = [
       return;
     }
 
-    filtered.forEach(exercise => {
+/* ==========================================
+   FITTRACK - 2D ANIMATED EXERCISE LIBRARY
+========================================== */
 
+(function initializeExerciseLibrary() {
+  "use strict";
+
+  const grid = document.getElementById("exerciseGrid");
+  const search = document.getElementById("exerciseSearch");
+  const filters = document.getElementById("exerciseFilters");
+  const pauseButton = document.getElementById("pauseAnimations");
+
+  if (!grid || !search || !filters || !pauseButton) {
+    console.warn("FitTrack: Exercise Library HTML elements are missing.");
+    return;
+  }
+
+  if (grid.dataset.initialized === "true") return;
+  grid.dataset.initialized = "true";
+
+  const exercises = [
+    {
+      name: "Marching in Place",
+      category: "Warm-up",
+      animation: "march",
+      duration: "2 minutes",
+      description: "A gentle way to prepare for movement.",
+      instructions: [
+        "Stand comfortably with your feet apart.",
+        "Lift one knee gently.",
+        "Lower it and lift the other knee.",
+        "Continue at a comfortable pace."
+      ],
+      tip: "Keep your back comfortable and move naturally."
+    },
+    {
+      name: "Arm Circles",
+      category: "Warm-up",
+      animation: "arms",
+      duration: "1 minute",
+      description: "Gently move your arms in controlled circles.",
+      instructions: [
+        "Stand with your arms out to the sides.",
+        "Make small forward circles.",
+        "Gradually make comfortable circles.",
+        "Reverse the direction."
+      ],
+      tip: "Avoid forcing your shoulders."
+    },
+    {
+      name: "Chair Squats",
+      category: "Strength",
+      animation: "squat",
+      duration: "1 minute",
+      description: "Practice controlled sitting and standing.",
+      instructions: [
+        "Stand in front of a stable chair.",
+        "Move your hips back slowly.",
+        "Lower yourself towards the chair.",
+        "Stand up smoothly."
+      ],
+      tip: "Use a stable chair and a comfortable range."
+    },
+    {
+      name: "Wall Push-ups",
+      category: "Strength",
+      animation: "pushup",
+      duration: "1 minute",
+      description: "A beginner-friendly upper-body movement.",
+      instructions: [
+        "Stand facing a wall.",
+        "Place both palms against the wall.",
+        "Bend your elbows and lean gently forward.",
+        "Push back to your starting position."
+      ],
+      tip: "Keep your movements controlled."
+    },
+    {
+      name: "Shoulder Mobility",
+      category: "Mobility",
+      animation: "stretch",
+      duration: "1 minute",
+      description: "Practice comfortable shoulder movement.",
+      instructions: [
+        "Stand or sit comfortably.",
+        "Raise your arms gently.",
+        "Move your shoulders through a comfortable range.",
+        "Relax your arms."
+      ],
+      tip: "Stop if a movement feels uncomfortable."
+    },
+    {
+      name: "Side Stretch",
+      category: "Mobility",
+      animation: "side",
+      duration: "1 minute",
+      description: "Gently stretch each side of your body.",
+      instructions: [
+        "Stand with your feet comfortably apart.",
+        "Raise one arm overhead.",
+        "Lean gently to the opposite side.",
+        "Return to the centre and switch sides."
+      ],
+      tip: "Avoid bouncing or forcing the stretch."
+    },
+    {
+      name: "Karate Guard Stance",
+      category: "Karate",
+      animation: "guard",
+      duration: "1 minute",
+      description: "Review your familiar karate guard position.",
+      instructions: [
+        "Stand in your instructor-approved stance.",
+        "Keep your hands in your familiar guard.",
+        "Relax your shoulders.",
+        "Maintain balance and comfortable posture."
+      ],
+      tip: "Follow your karate instructor's guidance."
+    },
+    {
+      name: "Karate Movement",
+      category: "Karate",
+      animation: "karate",
+      duration: "2 minutes",
+      description: "Review familiar karate movements with control.",
+      instructions: [
+        "Begin from a comfortable stance.",
+        "Practice a familiar movement slowly.",
+        "Return to your starting position.",
+        "Review your technique with your instructor."
+      ],
+      tip: "Focus on control and technique, not speed."
+    },
+    {
+      name: "Gentle Walking",
+      category: "Recovery",
+      animation: "walk",
+      duration: "3 minutes",
+      description: "Enjoy relaxed movement during recovery.",
+      instructions: [
+        "Begin walking at a comfortable pace.",
+        "Let your arms move naturally.",
+        "Keep your steps relaxed.",
+        "Slow down when you are ready."
+      ],
+      tip: "Recovery movement should feel comfortable."
+    },
+    {
+      name: "Relaxed Breathing",
+      category: "Recovery",
+      animation: "breathing",
+      duration: "1 minute",
+      description: "Take a quiet moment to relax.",
+      instructions: [
+        "Sit or stand comfortably.",
+        "Relax your shoulders.",
+        "Breathe naturally and gently.",
+        "Continue for a comfortable moment."
+      ],
+      tip: "Do not force or hold your breath."
+    }
+  ];
+
+  let activeFilter = "All";
+  let paused = false;
+
+  function makeFigure(type) {
+    return `
+      <svg class="figure-svg ${type}" viewBox="0 0 240 170"
+           role="img" aria-label="${type} exercise animation">
+        <ellipse cx="120" cy="151" rx="48" ry="6" class="figure-shadow"/>
+        <g class="figure-person">
+          <circle cx="120" cy="28" r="14" class="figure-head"/>
+          <path d="M114 44 L108 50 L132 50 L126 44"
+                class="figure-neck"/>
+          <g class="figure-body">
+            <path d="M120 49 L120 96" class="figure-line figure-torso"/>
+          </g>
+          <g class="figure-arms">
+            <path d="M120 57 L91 76 L78 91"
+                  class="figure-line arm-left"/>
+            <path d="M120 57 L149 76 L162 91"
+                  class="figure-line arm-right"/>
+          </g>
+          <g class="figure-legs">
+            <path d="M120 96 L99 119 L91 145"
+                  class="figure-line leg-left"/>
+            <path d="M120 96 L141 119 L149 145"
+                  class="figure-line leg-right"/>
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function renderExercises() {
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = exercises.filter(exercise => {
+      const matchesCategory =
+        activeFilter === "All" ||
+        exercise.category === activeFilter;
+
+      const searchable = [
+        exercise.name,
+        exercise.category,
+        exercise.description,
+        ...exercise.instructions
+      ].join(" ").toLowerCase();
+
+      return matchesCategory && searchable.includes(query);
+    });
+
+    grid.innerHTML = "";
+
+    if (!filtered.length) {
+      grid.appendChild(
+        createElement("p", "diet-empty",
+          "No exercises found. Try another search.")
+      );
+      return;
+    }
+
+    filtered.forEach(exercise => {
       const card = createElement("article", "exercise-card");
 
       const animationBox = createElement(
-        "div",
-        "exercise-animation"
+        "div", "exercise-animation"
       );
 
-      const figure = createElement(
-        "span",
-        "motion-figure " + exercise.animation,
-        exercise.icon
-      );
-
-      const animationLabel = createElement(
-        "span",
-        "animation-label",
-        exercise.label
-      );
+      animationBox.innerHTML = makeFigure(exercise.animation);
 
       if (paused) {
-        figure.classList.add("motion-paused");
+        animationBox.classList.add("motion-paused");
       }
 
-      animationBox.append(figure, animationLabel);
+      const animationLabel = createElement(
+        "span", "animation-label", "2D MOVEMENT"
+      );
+
+      animationBox.appendChild(animationLabel);
 
       const content = createElement(
-        "div",
-        "exercise-card-content"
+        "div", "exercise-card-content"
       );
 
       const category = createElement(
-        "span",
-        "exercise-category",
-        exercise.category
+        "span", "exercise-category", exercise.category
       );
 
-      const heading = createElement(
-        "h3",
-        "",
-        exercise.name
-      );
-
-      const description = createElement(
-        "p",
-        "",
-        exercise.description
-      );
+      const heading = createElement("h3", "", exercise.name);
+      const description = createElement("p", "", exercise.description);
 
       const duration = createElement(
-        "span",
-        "exercise-duration",
-        "⏱ " + exercise.duration
+        "p", "exercise-duration", "Duration: " + exercise.duration
       );
 
+      const instructionHeading = createElement(
+        "h4", "exercise-instruction-heading", "How to do it"
+      );
+
+      const instructionList = createElement(
+        "ol", "exercise-instructions"
+      );
+
+      exercise.instructions.forEach(instruction => {
+        instructionList.appendChild(
+          createElement("li", "", instruction)
+        );
+      });
+
       const tip = createElement(
-        "p",
-        "exercise-tip",
-        "Tip: " + exercise.tip
+        "p", "exercise-tip", "Tip: " + exercise.tip
       );
 
       const toggle = createElement(
-        "button",
-        "secondary motion-toggle",
+        "button", "secondary exercise-motion-toggle",
         paused ? "Resume this animation" : "Pause this animation"
       );
 
@@ -1225,6 +1444,8 @@ const weeklyActivities = [
         heading,
         description,
         duration,
+        instructionHeading,
+        instructionList,
         tip,
         toggle
       );
@@ -1234,13 +1455,10 @@ const weeklyActivities = [
     });
   }
 
-  // Search exercises
   search.addEventListener("input", renderExercises);
 
-  // Filter exercises
   filters.addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
-
     if (!button) return;
 
     activeFilter = button.dataset.filter;
@@ -1252,32 +1470,27 @@ const weeklyActivities = [
     renderExercises();
   });
 
-  // Pause or resume individual animations
   grid.addEventListener("click", event => {
     const button = event.target.closest("[data-motion-toggle]");
-
     if (!button) return;
 
     const card = button.closest(".exercise-card");
-    const figure = card?.querySelector(".motion-figure");
+    const animationBox = card?.querySelector(".exercise-animation");
 
-    if (!figure) return;
+    if (!animationBox) return;
 
-    const isPaused = figure.classList.toggle("motion-paused");
+    const isPaused = animationBox.classList.toggle("motion-paused");
 
     button.textContent = isPaused
       ? "Resume this animation"
       : "Pause this animation";
   });
 
-  // Pause or resume all animations
   pauseButton.addEventListener("click", () => {
     paused = !paused;
 
-    grid.classList.toggle("animations-paused", paused);
-
-    grid.querySelectorAll(".motion-figure").forEach(figure => {
-      figure.classList.toggle("motion-paused", paused);
+    grid.querySelectorAll(".exercise-animation").forEach(box => {
+      box.classList.toggle("motion-paused", paused);
     });
 
     grid.querySelectorAll("[data-motion-toggle]").forEach(button => {
@@ -1293,12 +1506,11 @@ const weeklyActivities = [
     pauseButton.setAttribute("aria-pressed", String(paused));
   });
 
-  // Initial display
   renderExercises();
 
-  console.log("FitTrack Exercise Library initialized successfully.");
-
+  console.log("FitTrack 2D Exercise Library initialized successfully.");
 })();
+
 
 
 
